@@ -97,6 +97,25 @@ section[id] { scroll-margin-top: 84px; }
 }
 .nav-cta:hover { background: #2A2E35; }
 
+.nav-end { display: flex; align-items: center; gap: clamp(14px, 2vw, 22px); }
+
+.lang-toggle {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #3A3D42;
+  background: transparent;
+  border: 1px solid #D8D7D0;
+  border-radius: 10px;
+  height: 40px;
+  min-width: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lang-toggle:hover { border-color: #15181D; color: #15181D; }
+.lang-toggle:focus-visible { outline: 2px solid #5856E0; outline-offset: 2px; }
+
 .burger {
   display: none;
   border: 1px solid #D8D7D0;
@@ -221,7 +240,7 @@ section[id] { scroll-margin-top: 84px; }
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 18px;
 }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,18 @@
     }
   } catch (e) { /* storage unavailable — skip the splash */ }
 })();
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
 </script>
 </head>
 <body>
@@ -65,7 +77,7 @@
       <span><i>V</i></span><span><i>A</i></span><span><i>R</i></span><span><i>D</i></span><span><i>I</i></span><span><i>R</i></span>
     </div>
     <div class="splash-divider"></div>
-    <div class="splash-tag">Web · App · Programvare</div>
+    <div class="splash-tag" data-en="Web · App · Software">Web · App · Programvare</div>
   </div>
 </div>
 
@@ -76,23 +88,26 @@
       <svg viewBox="0 0 100 100" width="34" height="34"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#15181D" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg>
       <span>Vardir</span>
     </a>
-    <div class="nav-links">
-      <a href="#tjenester">Tjenester</a>
-      <a href="#arbeid">Arbeid</a>
-      <a href="#prosess">Prosess</a>
-      <a href="#om">Om oss</a>
-      <a href="#kontakt" class="nav-cta">Kontakt</a>
+    <div class="nav-end">
+      <div class="nav-links">
+        <a href="#tjenester" data-en="Services">Tjenester</a>
+        <a href="#arbeid" data-en="Work">Arbeid</a>
+        <a href="#prosess" data-en="Process">Prosess</a>
+        <a href="#om" data-en="About">Om oss</a>
+        <a href="#kontakt" class="nav-cta" data-en="Contact">Kontakt</a>
+      </div>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+      <button class="burger" id="burger" aria-label="Meny" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <button class="burger" id="burger" aria-label="Meny" aria-expanded="false" aria-controls="mobileMenu">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#tjenester">Tjenester</a>
-    <a href="#arbeid">Arbeid</a>
-    <a href="#prosess">Prosess</a>
-    <a href="#om">Om oss</a>
-    <a href="#kontakt" class="mobile-cta">Kontakt oss</a>
+    <a href="#tjenester" data-en="Services">Tjenester</a>
+    <a href="#arbeid" data-en="Work">Arbeid</a>
+    <a href="#prosess" data-en="Process">Prosess</a>
+    <a href="#om" data-en="About">Om oss</a>
+    <a href="#kontakt" class="mobile-cta" data-en="Contact us">Kontakt oss</a>
   </div>
 </header>
 
@@ -100,35 +115,35 @@
 <section id="top" class="container" style="position:relative;padding-top:clamp(64px,10vw,128px);padding-bottom:clamp(56px,8vw,104px);overflow:hidden;">
   <svg viewBox="0 0 100 100" width="540" height="540" style="position:absolute;right:-160px;top:-40px;opacity:0.06;animation:vfloat 9s ease-in-out infinite;pointer-events:none;"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#15181D" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg>
   <div style="position:relative;z-index:1;max-width:760px;">
-    <div class="kicker" style="font-size:13px;letter-spacing:0.22em;margin-bottom:24px;">Web · Programvare · Halden</div>
-    <h1 style="font-weight:600;font-size:clamp(40px,7vw,82px);line-height:1.02;letter-spacing:-0.035em;margin:0 0 26px;text-wrap:balance;">Vi bygger web og programvare som varer.</h1>
-    <p style="font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:#5A5D62;margin:0 0 38px;max-width:560px;">Fra idé til drift — presise, robuste løsninger bygget av én utvikler med fullt eierskap. Lokal-først der det gir mening, ingen mellomledd, ingen overlevering.</p>
+    <div class="kicker" style="font-size:13px;letter-spacing:0.22em;margin-bottom:24px;" data-en="Web · Software · Halden">Web · Programvare · Halden</div>
+    <h1 style="font-weight:600;font-size:clamp(40px,7vw,82px);line-height:1.02;letter-spacing:-0.035em;margin:0 0 26px;text-wrap:balance;" data-en="We build web and software that lasts.">Vi bygger web og programvare som varer.</h1>
+    <p style="font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:#5A5D62;margin:0 0 38px;max-width:560px;" data-en="From idea to operation — precise, robust solutions built by one developer with full ownership. Local-first where it makes sense, no middlemen, no handovers.">Fra idé til drift — presise, robuste løsninger bygget av én utvikler med fullt eierskap. Lokal-først der det gir mening, ingen mellomledd, ingen overlevering.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px;">
-      <a href="#kontakt" class="btn-primary">Start et prosjekt</a>
-      <a href="#arbeid" class="btn-outline">Se arbeidet vårt</a>
+      <a href="#kontakt" class="btn-primary" data-en="Start a project">Start et prosjekt</a>
+      <a href="#arbeid" class="btn-outline" data-en="See our work">Se arbeidet vårt</a>
     </div>
   </div>
 </section>
 
 <!-- SERVICES -->
 <section id="tjenester" class="container" style="padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);">
-  <div class="kicker">01 · Tjenester</div>
-  <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 48px;max-width:620px;">Det vi gjør best</h2>
+  <div class="kicker" data-en="01 · Services">01 · Tjenester</div>
+  <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 48px;max-width:620px;" data-en="What we do best">Det vi gjør best</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
     <div class="service-card">
       <div class="service-icon"><svg viewBox="0 0 100 100" width="30" height="30"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#5856E0" fill-rule="evenodd"/></svg></div>
-      <h3>Webutvikling</h3>
-      <p>Raske, tilgjengelige nettsteder og webapper bygget på moderne rammeverk. Skreddersydd, ikke maler.</p>
+      <h3 data-en="Web development">Webutvikling</h3>
+      <p data-en="Fast, accessible websites and web apps built on modern frameworks. Made to measure, not templates.">Raske, tilgjengelige nettsteder og webapper bygget på moderne rammeverk. Skreddersydd, ikke maler.</p>
     </div>
     <div class="service-card">
       <div class="service-icon"><svg viewBox="0 0 100 100" width="30" height="30"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#5856E0" fill-rule="evenodd"/></svg></div>
-      <h3>Programvare</h3>
-      <p>Interne verktøy, integrasjoner og API-er som tar bort manuelt arbeid og skalerer med dere.</p>
+      <h3 data-en="Software">Programvare</h3>
+      <p data-en="Internal tools, integrations and APIs that take away manual work and scale with you.">Interne verktøy, integrasjoner og API-er som tar bort manuelt arbeid og skalerer med dere.</p>
     </div>
     <div class="service-card">
       <div class="service-icon"><svg viewBox="0 0 100 100" width="30" height="30"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#5856E0" fill-rule="evenodd"/></svg></div>
-      <h3>Rådgivning</h3>
-      <p>Teknisk arkitektur, kodegjennomgang og valg av stack — slik at dere bygger riktig fra start.</p>
+      <h3 data-en="Consulting">Rådgivning</h3>
+      <p data-en="Technical architecture, code review and choice of stack — so you build it right from the start.">Teknisk arkitektur, kodegjennomgang og valg av stack — slik at dere bygger riktig fra start.</p>
     </div>
   </div>
 </section>
@@ -136,10 +151,46 @@
 <!-- WORK -->
 <section id="arbeid" style="background:#15181D;color:#F2F1EC;">
   <div class="container" style="padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);">
-    <div class="kicker kicker--light">02 · Utvalgt arbeid</div>
-    <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 16px;max-width:620px;">Utvalgte prosjekter</h2>
-    <p style="font-size:16.5px;line-height:1.6;color:#9CA0A6;margin:0 0 48px;max-width:560px;">Egne produkter vi bygger og drifter selv — beviset på hvordan vi jobber, fra datamodell til ferdig leveranse.</p>
+    <div class="kicker kicker--light" data-en="02 · Selected work">02 · Utvalgt arbeid</div>
+    <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 16px;max-width:620px;" data-en="Selected projects">Utvalgte prosjekter</h2>
+    <p style="font-size:16.5px;line-height:1.6;color:#9CA0A6;margin:0 0 48px;max-width:560px;" data-en="Our own products, built and run in-house — proof of how we work, from data model to finished delivery.">Egne produkter vi bygger og drifter selv — beviset på hvordan vi jobber, fra datamodell til ferdig leveranse.</p>
     <div class="project-grid">
+
+      <a href="https://vardirhq.github.io/borough/" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#8DBB78;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;position:relative;"><div style="height:18px;background:rgba(21,24,29,0.82);display:flex;align-items:center;gap:8px;padding:0 9px;flex-shrink:0;z-index:1;"><span style="font-size:8px;font-weight:700;color:#F2F1EC;">Borough</span><span style="font-size:6.5px;color:#9D9BF0;background:rgba(88,86,224,0.25);border-radius:999px;padding:1px 6px;">Småby</span><span style="margin-left:auto;font-size:6.5px;color:#C9CCD1;">☺ 84%</span><span style="font-size:6.5px;color:#C9CCD1;">⌂ 1 240</span></div><div style="flex:1;position:relative;background-image:linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px);background-size:12px 12px;"><span style="position:absolute;left:0;right:0;top:44%;height:9%;background:#6B6F76;"></span><span style="position:absolute;top:0;bottom:0;left:47%;width:6%;background:#6B6F76;"></span><span style="position:absolute;left:0;right:0;top:48%;height:1px;background:repeating-linear-gradient(90deg,#E8E3D2 0 5px,transparent 5px 10px);"></span><span style="position:absolute;left:8%;top:10%;width:14%;height:26%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0s infinite;"></span><span style="position:absolute;left:25%;top:12%;width:12%;height:22%;background:#E8C26A;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0.8s infinite;"></span><span style="position:absolute;left:56%;top:8%;width:16%;height:30%;background:#7FA7D8;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0s infinite;"></span><span style="position:absolute;left:76%;top:14%;width:12%;height:20%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 1.6s infinite;"></span><span style="position:absolute;left:10%;top:62%;width:12%;height:24%;background:#B58CD6;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0s infinite;"></span><span style="position:absolute;left:26%;top:60%;width:15%;height:30%;background:#E8C26A;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0s infinite;"></span><span style="position:absolute;left:57%;top:61%;width:11%;height:22%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 2.4s infinite;"></span><span style="position:absolute;left:72%;top:59%;width:18%;height:28%;background:#E9E6DD;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0s infinite;"></span><span style="position:absolute;left:40%;top:18%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:90%;top:70%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:4%;top:40%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:40%;top:70%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:84%;top:40%;width:9%;height:13%;border:1.5px dashed #F2F1EC;border-radius:2px;animation:ghostPulse 3s ease-in-out infinite;"></span></div><div style="height:20px;background:rgba(21,24,29,0.82);display:flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;"><span style="width:12px;height:12px;border-radius:3px;background:#5856E0;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Game · Browser and mobile">Spill · Nettleser og mobil</div>
+          <h3>Borough</h3>
+          <p data-en="A calm city builder for phone and desktop, made with Sindri. Lay roads, zone land and watch the borough grow — play it right in your browser.">Et rolig byggespill for mobil og PC, laget med Sindri. Legg veier, regulér tomter og se bydelen vokse — spill det rett i nettleseren.</p>
+        </div>
+      </a>
+
+      <a href="https://sindri.vardir.no" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#0C0E13;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:14px;background:#13161D;border-bottom:1px solid #20242E;display:flex;align-items:center;padding:0 7px;gap:8px;flex-shrink:0;"><span style="font-size:6.5px;color:#7E8696;">File</span><span style="font-size:6.5px;color:#7E8696;">Edit</span><span style="font-size:6.5px;color:#7E8696;">Entity</span><span style="margin-left:auto;font-size:6.5px;color:#5A6069;">arena.decay</span></div><div style="height:13px;background:#0F1219;border-bottom:1px solid #20242E;display:flex;align-items:center;gap:3px;padding:0 6px;flex-shrink:0;"><span style="width:9px;height:7px;background:#5856E0;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:24%;background:#11141A;border-right:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">▾ Scene</div><div style="font-size:7px;color:#9D9BF0;background:rgba(88,86,224,0.16);border-radius:2px;padding:1px 5px;margin-left:6px;">Player</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Camera</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Ground</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Enemy</div></div><div style="flex:1;background:#171A21;background-image:linear-gradient(#20242E 1px,transparent 1px),linear-gradient(90deg,#20242E 1px,transparent 1px);background-size:11px 11px;display:flex;align-items:center;justify-content:center;"><div style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg,#5856E0,#9D5BE0);box-shadow:0 0 0 1.5px #6ae0c6, 0 0 0 4px rgba(106,224,198,0.25);animation:ghostPulse 3s ease-in-out infinite;"></div></div><div style="width:24%;background:#11141A;border-left:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">Transform</div><div style="display:flex;gap:3px;"><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span></div><div style="font-size:6.5px;color:#7E8696;margin-top:2px;">Sprite</div><span style="width:12px;height:8px;background:#5856E0;border-radius:2px;"></span></div></div><div style="height:14px;background:#0F1219;border-top:1px solid #20242E;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="font-size:6px;color:#65C27C;">▸ decay · 60 fps</span></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Game engine · Rust">Spillmotor · Rust</div>
+          <h3>Sindri Engine</h3>
+          <p data-en="A 2D and 3D game engine in Rust with a visual editor, its own scripting language (Decay) and responsive UI (Weave).">2D- og 3D-spillmotor i Rust med visuell editor, eget skriptspråk (Decay) og responsivt UI (Weave).</p>
+        </div>
+      </a>
+
+      <a href="https://github.com/vardirhq/sky-linux" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#DCE8F6,#C4D6EE);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:88%;height:84%;background:#fff;border-radius:9px;box-shadow:0 12px 30px -10px rgba(30,60,110,0.45);overflow:hidden;display:flex;flex-direction:column;"><div style="height:16px;background:#F4F7FB;border-bottom:1px solid #E3E9F1;display:flex;align-items:center;padding:0 8px;gap:4px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#D5DCE6;"></span><span style="width:6px;height:6px;border-radius:50%;background:#D5DCE6;"></span><span style="margin:0 auto;font-size:7px;font-weight:600;color:#4A5568;">Sky Linux</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:27%;background:#F7F9FC;border-right:1px solid #E3E9F1;padding:7px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:7px;font-weight:600;color:#fff;background:#3B6FB6;border-radius:3px;padding:2px 5px;">Synk</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Arkiv</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Bilder</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Delt</div><div style="margin-top:auto;font-size:6px;color:#8792A2;padding:0 5px;">● Synkronisert</div></div><div style="flex:1;padding:7px 9px;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#7FA7D8;"></span><span style="font-size:7.5px;color:#1E2733;">Dokumenter</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">i dag</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#7FA7D8;"></span><span style="font-size:7.5px;color:#1E2733;">Bilder 2026</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">i går</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#E07B6A;"></span><span style="font-size:7.5px;color:#1E2733;">faktura-nov.pdf</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">212 kB</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#9AA5B4;"></span><span style="font-size:7.5px;color:#1E2733;">notater.md</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">4 kB</span></div><div style="margin-top:auto;font-size:6.5px;color:#4A5568;display:flex;justify-content:space-between;"><span>Laster opp 3 filer</span><span style="color:#8792A2;">12 MB/s</span></div><div style="height:3px;background:#E3E9F1;border-radius:2px;margin-top:3px;overflow:hidden;"><span style="display:block;width:62%;height:100%;background:#3B6FB6;animation:badgePulse 2.4s ease-in-out infinite;"></span></div></div></div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Linux · Cloud storage">Linux · Skylagring</div>
+          <h3>Sky Linux</h3>
+          <p data-en="A Linux client for Telia Sky and Jottacloud: browse your files, sync folders and back up automatically. Independent, not affiliated with Telia.">Linux-klient for Telia Sky og Jottacloud: bla i filene, synkroniser mapper og ta automatisk sikkerhetskopi. Uavhengig, ikke tilknyttet Telia.</p>
+        </div>
+      </a>
+
+      <a href="https://start.vardir.no/" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(180deg,#1B1A4A 0%,#3A2E6E 45%,#9A5A7E 78%,#E39A6E 100%);position:relative;font-family:'Space Mono',monospace;image-rendering:pixelated;"><span style="position:absolute;right:14%;top:14%;width:22px;height:22px;background:#F4EBD0;box-shadow:inset -7px 0 0 #D8CBA4;border-radius:2px;"></span><span style="position:absolute;left:12%;top:12%;width:2px;height:2px;background:#fff;animation:blink 2.2s steps(1) infinite;"></span><span style="position:absolute;left:30%;top:22%;width:2px;height:2px;background:#fff;"></span><span style="position:absolute;left:62%;top:9%;width:2px;height:2px;background:#fff;animation:blink 3s steps(1) 0.6s infinite;"></span><span style="position:absolute;left:0;right:0;bottom:0;height:16%;background:#231B3A;clip-path:polygon(0 60%,8% 30%,16% 55%,26% 20%,36% 50%,46% 35%,58% 60%,70% 25%,82% 50%,92% 30%,100% 55%,100% 100%,0 100%);"></span><div style="position:absolute;left:9%;top:34%;right:9%;"><div style="font-size:6.5px;color:#C9B8E8;letter-spacing:0.12em;">MONDAY · 19:42</div><div style="font-size:12px;font-weight:700;color:#F6EFE6;margin-top:3px;">Still at it. Bless, Alex.</div><div style="margin-top:7px;width:56%;background:rgba(21,18,40,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:4px 6px;"><div style="font-size:6.5px;color:#C9B8E8;">3 open tasks</div><div style="font-size:6.5px;color:#F6EFE6;margin-top:2px;">▢ Fix the flaky test</div><div style="font-size:6.5px;color:#8E86A8;text-decoration:line-through;">▣ Water the plants</div></div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Browser · New tab">Nettleser · Ny fane</div>
+          <h3>Startpage</h3>
+          <p data-en="A new tab page with opinions: a pixel-art sky, tasks, weather and the moon&#x27;s phase — and a voice with something to say about all of it.">En ny fane med meninger: pikselhimmel, oppgaver, vær og månefase — og en stemme som har noe å si om alt sammen.</p>
+        </div>
+      </a>
 
       <a href="https://geyma.vardir.no" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#EFE9DE;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;">
@@ -174,9 +225,49 @@
           </div>
         </div>
         <div class="card-body">
-          <div class="card-tag">Desktop · Filbehandler</div>
+          <div class="card-tag" data-en="Desktop · File manager">Desktop · Filbehandler</div>
           <h3>Geyma</h3>
-          <p>Filbehandleren som husker: aktivitetshistorikk, arbeidssett, SFTP/SMB som vanlige mapper — og lokal AI, uten sky.</p>
+          <p data-en="The file manager that remembers: activity history, working sets, SFTP/SMB as ordinary folders — and local AI, no cloud.">Filbehandleren som husker: aktivitetshistorikk, arbeidssett, SFTP/SMB som vanlige mapper — og lokal AI, uten sky.</p>
+        </div>
+      </a>
+
+      <a href="https://github.com/vardirhq/fattern" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#f0f8f5;display:flex;font-family:'Inter',sans-serif;"><div style="width:26%;background:#0d3e51;padding:9px 8px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;gap:5px;margin-bottom:2px;"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,#2f8981,#67b999);"></span><span style="font-size:8.5px;font-weight:700;color:#fff;">Fattern</span></div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Oversikt</div><div style="font-size:7px;color:#fff;background:rgba(103,185,153,0.25);border-radius:3px;padding:2px 4px;">Faktura</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Kunder</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Utgifter</div></div><div style="flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:10px;font-weight:700;color:#0d3e51;">Faktura #014</span><span style="font-size:6.5px;font-weight:600;color:#2f8981;background:#e1f1eb;border-radius:999px;padding:2px 7px;animation:badgePulse 3s ease-in-out infinite;">Sendt</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Design</span><span>8 000</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;border-bottom:1px solid #d6ebe2;padding-bottom:5px;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Utvikling</span><span>24 000</span></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:8px;color:#59a19a;">Sum eks. mva</span><span style="font-size:11px;font-weight:500;color:#2f8981;font-family:'DM Mono',monospace;">kr 32 000</span></div><div style="margin-top:auto;align-self:flex-end;font-size:7.5px;font-weight:600;color:#fff;background:#2f8981;border-radius:5px;padding:4px 11px;">Send</div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Local-first · Invoicing">Lokal-først · Faktura</div>
+          <h3>Fattern</h3>
+          <p data-en="Free accounting and invoicing with no account and no cloud — your data stays yours.">Gratis regnskap og faktura uten konto eller sky — du eier dataene dine selv.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="project-grid more-projects" id="moreProjects">
+
+      <a href="https://github.com/vardirhq/varde" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#20232B,#2C2547);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:130px;height:90%;background:#12151B;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(88,86,224,0.45);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#E6E8EC;">9:41</span><span style="font-size:6.5px;color:#E6E8EC;">▮▮▮ ⌁</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:2px 10px 6px;"><span style="font-size:11px;font-weight:700;color:#E6E8EC;letter-spacing:-0.02em;">Inbox</span><span style="font-size:6px;color:#9D9BF0;">Why this order?</span></div><div style="flex:1;padding:0 8px;display:flex;flex-direction:column;gap:4px;"><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;animation:badgePulse 2.4s ease-in-out infinite;"><span style="width:5px;height:5px;border-radius:50%;background:#E0605A;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Checks failing · #26</div><div style="font-size:5.8px;color:#7E8696;">Your pull request</div></div></div><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;"><span style="width:5px;height:5px;border-radius:50%;background:#E8B84A;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Review requested · #31</div><div style="font-size:5.8px;color:#7E8696;">Assigned to you</div></div></div><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;"><span style="width:5px;height:5px;border-radius:50%;background:#65C27C;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Delegation done · #12</div><div style="font-size:5.8px;color:#7E8696;">Agent opened a PR</div></div></div></div><div style="display:flex;justify-content:space-around;align-items:center;padding:6px 0;border-top:1px solid #20242E;"><span style="width:9px;height:9px;border-radius:2px;background:#5856E0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span></div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Android · Developer tool">Android · Utviklerverktøy</div>
+          <h3>Varde</h3>
+          <p data-en="A command center on your phone for developers who work with AI agents: pull requests, CI, missions and handovers, straight from GitHub.">Kommandosentral på mobilen for utviklere som jobber med AI-agenter: pull requests, CI, oppdrag og overleveringer rett fra GitHub.</p>
+        </div>
+      </a>
+
+      <a href="https://github.com/vardirhq/spor" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#EFE6D8,#E0D2BC);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:130px;height:90%;background:#FBF7F0;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(120,80,30,0.35);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#2A241C;">9:41</span><span style="font-size:6.5px;color:#2A241C;">▮▮▮ ⌁</span></div><div style="padding:2px 10px 6px;"><div style="font-size:6px;color:#9A8B76;letter-spacing:0.1em;">PROJECT</div><div style="font-size:10.5px;font-weight:700;color:#2A241C;letter-spacing:-0.02em;">Bike · rear brake</div></div><div style="flex:1;padding:0 10px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span><span style="font-size:7.5px;color:#3B3328;">Original condition ▣</span></div><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span><span style="font-size:7.5px;color:#3B3328;">Removed caliper</span></div><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span><span style="font-size:7.5px;color:#3B3328;">Pads out, 2 bolts</span></div><div style="margin-top:2px;background:#F3E4CF;border-radius:6px;padding:4px 6px;animation:badgePulse 3s ease-in-out infinite;"><div style="font-size:5.8px;color:#9A6A3A;letter-spacing:0.08em;">PAUSED · NEXT</div><div style="font-size:7.5px;color:#2A241C;">Fit new pads</div></div></div><div style="padding:6px 10px;border-top:1px solid #EFE6D8;font-size:6.5px;color:#9A6A3A;text-align:center;">↺ Review in reverse</div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Android · Offline">Android · Offline</div>
+          <h3>Spor</h3>
+          <p data-en="A journal for physical work: record repairs step by step so they&#x27;re easy to resume, reverse and repeat.">Arbeidsjournal for fysisk arbeid: dokumenter reparasjoner steg for steg, så de er lette å gjenoppta, reversere og gjenta.</p>
+        </div>
+      </a>
+
+      <a href="https://github.com/vardirhq/fallback-manual" target="_blank" rel="noopener" class="card">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#2A1D1D,#3B2222);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:130px;height:90%;background:#161212;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(224,96,90,0.35);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#EDE4E1;">9:41</span><span style="font-size:6.5px;color:#EDE4E1;">▮▮▮ ⌁</span></div><div style="padding:2px 10px 6px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:10px;font-weight:700;color:#EDE4E1;letter-spacing:-0.02em;">Fallback</span><span style="font-size:5.8px;color:#65C27C;">● offline</span></div><div style="margin:0 9px 7px;background:#241C1C;border:1px solid #3A2C2C;border-radius:6px;padding:4px 6px;font-size:7px;color:#B9A9A5;">blør kraftig fra armen<span style="display:inline-block;width:4px;height:7px;background:#B9A9A5;margin-left:1px;vertical-align:-1px;animation:blink 1.1s steps(1) infinite;"></span></div><div style="flex:1;padding:0 9px;display:flex;flex-direction:column;gap:4px;"><div style="background:#2B1E1E;border-left:2px solid #E0605A;border-radius:4px;padding:4px 6px;"><div style="font-size:7.5px;font-weight:600;color:#EDE4E1;">Stopp kraftig blødning</div><div style="font-size:5.8px;color:#9C8D89;">Førstehjelp · 6 steg</div></div><div style="background:#1F1919;border-radius:4px;padding:4px 6px;"><div style="font-size:7.5px;color:#C9BDB9;">Legge trykkbandasje</div><div style="font-size:5.8px;color:#7F716D;">Førstehjelp</div></div><div style="background:#1F1919;border-radius:4px;padding:4px 6px;"><div style="font-size:7.5px;color:#C9BDB9;">Sjokk</div><div style="font-size:5.8px;color:#7F716D;">Førstehjelp</div></div></div><div style="height:8px;"></div></div></div>
+        <div class="card-body">
+          <div class="card-tag" data-en="Android · Offline">Android · Offline</div>
+          <h3>Fallback Manual</h3>
+          <p data-en="An emergency and survival manual that works with no connection at all, with everyday-language search. In development.">Nød- og overlevelseshåndbok som virker helt uten nett, med søk i hverdagsspråk. Under utvikling.</p>
         </div>
       </a>
 
@@ -195,9 +286,9 @@
           </div>
         </div>
         <div class="card-body">
-          <div class="card-tag">Android · Filbehandler</div>
+          <div class="card-tag" data-en="Android · File manager">Android · Filbehandler</div>
           <h3>Geyma Mobile</h3>
-          <p>Geyma for Android: minne-journal, ankomsthistorikk, Sweep og Revisit — alt på enheten, ingen sky.</p>
+          <p data-en="Geyma for Android: memory journal, arrival history, Sweep and Revisit — all on the device, no cloud.">Geyma for Android: minne-journal, ankomsthistorikk, Sweep og Revisit — alt på enheten, ingen sky.</p>
         </div>
       </a>
 
@@ -229,129 +320,107 @@
           </div>
         </div>
         <div class="card-body">
-          <div class="card-tag">Linux · Bakgrunner</div>
+          <div class="card-tag" data-en="Linux · Wallpapers">Linux · Bakgrunner</div>
           <h3>Backlayer</h3>
-          <p>Animerte bakgrunner for Hyprland: en daemon, scenekomponist og eget .backlayer-format — bilde, shader og partikkelscener.</p>
+          <p data-en="Animated wallpapers for Hyprland: a daemon, a scene composer and its own .backlayer format — image, shader and particle scenes.">Animerte bakgrunner for Hyprland: en daemon, scenekomponist og eget .backlayer-format — bilde, shader og partikkelscener.</p>
         </div>
       </a>
 
       <a href="https://deploid.vardir.no" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#0B0D12;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:17px;background:#14171F;border-bottom:1px solid #232838;display:flex;align-items:center;padding:0 9px;flex-shrink:0;"><span style="width:7px;height:7px;border-radius:50%;background:#E0605A;"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8B84A;margin-left:5px;"></span><span style="width:7px;height:7px;border-radius:50%;background:#56B86B;margin-left:5px;"></span><span style="margin:0 auto;font-size:7.5px;color:#5A6069;">chris@halden — deploid</span></div><div style="flex:1;padding:9px 11px;font-size:8px;line-height:1.7;color:#8A929C;"><div><span style="color:#65C27C;">➜</span> <span style="color:#6CA8FF;">my-app</span> deploid ship --patch</div><div style="color:#5A6069;">→ framework: vite · 1.2.0 → 1.2.1</div><div style="color:#5A6069;">→ building web · syncing capacitor</div><div style="color:#65C27C;">✓ signed release AAB · 4.2 MB</div><div style="color:#65C27C;">✓ published to Play Store</div><div style="margin-top:1px;"><span style="color:#9D9BF0;">➜</span> <span style="display:inline-block;width:5px;height:8px;background:#8A929C;animation:blink 1.1s steps(1) infinite;"></span></div></div></div>
         <div class="card-body">
-          <div class="card-tag">CLI · Android</div>
+          <div class="card-tag" data-en="CLI · Android">CLI · Android</div>
           <h3>Deploid</h3>
-          <p>Pakker Vite-, Next- og React-apper til signerte Android-pakker — ikoner, signering og Play Store i én flyt.</p>
+          <p data-en="Packages Vite, Next and React apps as signed Android builds — icons, signing and the Play Store in one flow.">Pakker Vite-, Next- og React-apper til signerte Android-pakker — ikoner, signering og Play Store i én flyt.</p>
         </div>
       </a>
-
-      <a href="https://github.com/MadsenDev/fattern" target="_blank" rel="noopener" class="card">
-        <div style="aspect-ratio:16/10;overflow:hidden;background:#f0f8f5;display:flex;font-family:'Inter',sans-serif;"><div style="width:26%;background:#0d3e51;padding:9px 8px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;gap:5px;margin-bottom:2px;"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,#2f8981,#67b999);"></span><span style="font-size:8.5px;font-weight:700;color:#fff;">Fattern</span></div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Oversikt</div><div style="font-size:7px;color:#fff;background:rgba(103,185,153,0.25);border-radius:3px;padding:2px 4px;">Faktura</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Kunder</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Utgifter</div></div><div style="flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:10px;font-weight:700;color:#0d3e51;">Faktura #014</span><span style="font-size:6.5px;font-weight:600;color:#2f8981;background:#e1f1eb;border-radius:999px;padding:2px 7px;animation:badgePulse 3s ease-in-out infinite;">Sendt</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Design</span><span>8 000</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;border-bottom:1px solid #d6ebe2;padding-bottom:5px;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Utvikling</span><span>24 000</span></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:8px;color:#59a19a;">Sum eks. mva</span><span style="font-size:11px;font-weight:500;color:#2f8981;font-family:'DM Mono',monospace;">kr 32 000</span></div><div style="margin-top:auto;align-self:flex-end;font-size:7.5px;font-weight:600;color:#fff;background:#2f8981;border-radius:5px;padding:4px 11px;">Send</div></div></div>
-        <div class="card-body">
-          <div class="card-tag">Lokal-først · Faktura</div>
-          <h3>Fattern</h3>
-          <p>Gratis regnskap og faktura uten konto eller sky — du eier dataene dine selv.</p>
-        </div>
-      </a>
-
-      <a href="https://sindri.vardir.no" target="_blank" rel="noopener" class="card">
-        <div style="aspect-ratio:16/10;overflow:hidden;background:#0C0E13;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:14px;background:#13161D;border-bottom:1px solid #20242E;display:flex;align-items:center;padding:0 7px;gap:8px;flex-shrink:0;"><span style="font-size:6.5px;color:#7E8696;">File</span><span style="font-size:6.5px;color:#7E8696;">Edit</span><span style="font-size:6.5px;color:#7E8696;">Entity</span><span style="margin-left:auto;font-size:6.5px;color:#5A6069;">scene.lua</span></div><div style="height:13px;background:#0F1219;border-bottom:1px solid #20242E;display:flex;align-items:center;gap:3px;padding:0 6px;flex-shrink:0;"><span style="width:9px;height:7px;background:#5856E0;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:24%;background:#11141A;border-right:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">▾ Scene</div><div style="font-size:7px;color:#9D9BF0;background:rgba(88,86,224,0.16);border-radius:2px;padding:1px 5px;margin-left:6px;">Player</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Camera</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Ground</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Enemy</div></div><div style="flex:1;background:#171A21;background-image:linear-gradient(#20242E 1px,transparent 1px),linear-gradient(90deg,#20242E 1px,transparent 1px);background-size:11px 11px;display:flex;align-items:center;justify-content:center;"><div style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg,#5856E0,#9D5BE0);box-shadow:0 0 0 1.5px #6ae0c6, 0 0 0 4px rgba(106,224,198,0.25);animation:ghostPulse 3s ease-in-out infinite;"></div></div><div style="width:24%;background:#11141A;border-left:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">Transform</div><div style="display:flex;gap:3px;"><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span></div><div style="font-size:6.5px;color:#7E8696;margin-top:2px;">Sprite</div><span style="width:12px;height:8px;background:#5856E0;border-radius:2px;"></span></div></div><div style="height:14px;background:#0F1219;border-top:1px solid #20242E;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="font-size:6px;color:#65C27C;">▸ rapier2d ready</span></div></div>
-        <div class="card-body">
-          <div class="card-tag">Spillmotor · Rust</div>
-          <h3>Sindri Engine</h3>
-          <p>2D-spillmotor med editor, fysikk og Lua-skripting, bygget fra bunnen i Rust.</p>
-        </div>
-      </a>
-
-    </div>
-
-    <div class="project-grid more-projects" id="moreProjects">
 
       <a href="https://skald.vardir.no" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#0a0c10;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;"><div style="height:15px;background:#0d1015;border-bottom:1px solid #1d2531;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;"></span><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;margin-left:4px;"></span><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;margin-left:4px;"></span><span style="margin:0 auto;font-size:7px;color:#5e6a7a;font-family:'JetBrains Mono',monospace;">Skald</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:30%;background:#0d1015;border-right:1px solid #1d2531;padding:8px 7px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:7px;letter-spacing:0.12em;color:#5e6a7a;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Vault</div><div style="display:flex;align-items:center;gap:5px;background:rgba(106,224,198,0.13);border-radius:3px;padding:3px 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#84d99a;"></span><span style="font-size:8px;color:#6ae0c6;">Daily</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#f0a878;"></span><span style="font-size:8px;color:#8a95a4;">Skald</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#6cb2ff;"></span><span style="font-size:8px;color:#8a95a4;">Ada L.</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#6ae0c6;"></span><span style="font-size:8px;color:#8a95a4;">Ideas</span></div></div><div style="flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:6px;"><div style="font-weight:700;font-size:12px;color:#eaeef4;">2026-06-30</div><div style="height:4px;width:82%;background:#1c2330;border-radius:2px;"></div><div style="height:4px;width:64%;background:#1c2330;border-radius:2px;"></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="width:10px;height:10px;border:1.5px solid #6ae0c6;border-radius:2px;animation:checkPop 4s ease-in-out infinite;"></span><span style="font-size:8.5px;color:#c3ccd8;">Ship v0.2</span></div><div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#6ae0c6;border-radius:2px;"></span><span style="font-size:8.5px;color:#5e6a7a;text-decoration:line-through;">Write README</span></div><div style="margin-top:1px;"><span style="font-size:8px;color:#6ae0c6;background:rgba(106,224,198,0.13);border-radius:3px;padding:1px 5px;">[[Ada L.]]</span></div></div></div><div style="height:13px;background:#0d1015;border-top:1px solid #1d2531;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;flex-shrink:0;"><span style="font-size:6.5px;color:#5e6a7a;font-family:'JetBrains Mono',monospace;">12 notes · 3 tasks</span></div></div>
         <div class="card-body">
-          <div class="card-tag">Lokal-først · Notater</div>
+          <div class="card-tag" data-en="Local-first · Notes">Lokal-først · Notater</div>
           <h3>Skald</h3>
-          <p>Markdown-arbeidsbenk med wikilenker, oppgaver, kunnskapsgraf og full-tekst søk — notatene dine som vanlige .md-filer.</p>
+          <p data-en="A Markdown workbench with wikilinks, tasks, a knowledge graph and full-text search — your notes as plain .md files.">Markdown-arbeidsbenk med wikilenker, oppgaver, kunnskapsgraf og full-tekst søk — notatene dine som vanlige .md-filer.</p>
         </div>
       </a>
 
-      <a href="https://github.com/MadsenDev/vitni" target="_blank" rel="noopener" class="card">
+      <a href="https://github.com/vardirhq/vitni" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#0f172a;display:flex;flex-direction:column;font-family:'Inter',sans-serif;"><div style="height:15px;background:#0b1220;border-bottom:1px solid #1e293b;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#334155;"></span><span style="width:6px;height:6px;border-radius:50%;background:#334155;margin-left:4px;"></span><span style="width:6px;height:6px;border-radius:50%;background:#334155;margin-left:4px;"></span><span style="margin:0 auto;font-size:7px;color:#64748b;">Vitni · Glass Harbor</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:20%;background:#0b1220;border-right:1px solid #1e293b;padding:7px 5px;display:flex;flex-direction:column;gap:5px;"><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#fbbf24;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#34d399;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div></div><div style="flex:1;position:relative;background:#0f172a;"><svg viewBox="0 0 120 88" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;"><line x1="28" y1="24" x2="60" y2="46" stroke="#334155" stroke-width="1.2"/><line x1="86" y1="20" x2="60" y2="46" stroke="#334155" stroke-width="1.2"/><line x1="60" y1="46" x2="96" y2="60" stroke="#334155" stroke-width="1.2"/><line x1="60" y1="46" x2="40" y2="72" stroke="#334155" stroke-width="1.2"/><circle cx="28" cy="24" r="4" fill="#1e293b" stroke="#475569"/><circle cx="86" cy="20" r="4" fill="#38bdf8"/><circle cx="96" cy="60" r="4" fill="#1e293b" stroke="#475569"/><circle cx="40" cy="72" r="4" fill="#1e293b" stroke="#475569"/><circle cx="60" cy="46" r="6.5" fill="#38bdf8" style="animation:nodePulse 3s ease-in-out infinite;"/></svg></div><div style="width:24%;background:#0b1220;border-left:1px solid #1e293b;padding:7px 6px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:6.5px;letter-spacing:0.1em;color:#64748b;text-transform:uppercase;">Inspector</div><div style="height:3px;width:90%;background:#1e293b;border-radius:2px;"></div><div style="height:3px;width:70%;background:#1e293b;border-radius:2px;"></div><div style="font-size:6.5px;color:#0f172a;background:#38bdf8;border-radius:3px;padding:1px 5px;align-self:flex-start;font-weight:600;">verified</div></div></div></div>
         <div class="card-body">
-          <div class="card-tag">Desktop · Etterforskning</div>
+          <div class="card-tag" data-en="Desktop · Investigation">Desktop · Etterforskning</div>
           <h3>Vitni</h3>
-          <p>Lokal-først arbeidsbenk for strukturerte etterforskninger: entiteter, kildebelagte påstander og tidslinje.</p>
+          <p data-en="A local-first workbench for structured investigations: entities, sourced claims and a timeline.">Lokal-først arbeidsbenk for strukturerte etterforskninger: entiteter, kildebelagte påstander og tidslinje.</p>
         </div>
       </a>
 
       <a href="https://nuvibe.vardir.no" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#070810 0%,#0d1020 60%,#0a0b14 100%);display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;"><div style="flex:1;display:flex;min-height:0;"><div style="width:28%;background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01));border-right:1px solid rgba(255,255,255,0.06);padding:9px 8px;display:flex;flex-direction:column;gap:5px;"><div style="font-family:'Fraunces',serif;font-size:9px;font-weight:700;color:#fff;margin-bottom:2px;">Bibliotek</div><div style="font-size:7.5px;color:#a1a1aa;">Sanger</div><div style="font-size:7.5px;color:#fff;background:rgba(99,102,241,0.18);border-radius:3px;padding:2px 5px;">Album</div><div style="font-size:7.5px;color:#a1a1aa;">Spillelister</div><div style="height:1px;background:rgba(255,255,255,0.06);margin:2px 0;"></div><div style="font-size:7.5px;color:#a1a1aa;">Nattlys</div><div style="font-size:7.5px;color:#a1a1aa;">Aurora EP</div></div><div style="flex:1;padding:10px 11px;display:flex;gap:9px;align-items:center;"><div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 8px 18px -6px rgba(99,102,241,0.7);flex-shrink:0;"></div><div style="display:flex;flex-direction:column;gap:3px;"><div style="font-family:'Fraunces',serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:-0.02em;">Nattlys</div><div style="font-size:8px;color:#a1a1aa;">Aurora</div></div></div></div><div style="height:24px;background:rgba(11,12,21,0.72);border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;padding:0 11px;flex-shrink:0;"><span style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#ec4899);flex-shrink:0;"></span><span style="font-size:7px;color:#fff;">Nattlys</span><span style="display:flex;align-items:flex-end;gap:1.5px;height:10px;margin-left:4px;"><span style="width:2px;background:#ec4899;border-radius:1px;animation:eq1 0.9s ease-in-out infinite;"></span><span style="width:2px;background:#6366f1;border-radius:1px;animation:eq2 0.7s ease-in-out infinite;"></span><span style="width:2px;background:#ec4899;border-radius:1px;animation:eq3 1.1s ease-in-out infinite;"></span></span><span style="color:#a1a1aa;font-size:8px;margin-left:auto;">◁◁</span><span style="width:14px;height:14px;border-radius:999px;background:#6366f1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:6px;">▶</span><span style="color:#a1a1aa;font-size:8px;">▷▷</span></div></div>
         <div class="card-body">
-          <div class="card-tag">Desktop · Musikk</div>
+          <div class="card-tag" data-en="Desktop · Music">Desktop · Musikk</div>
           <h3>Nuvibe</h3>
-          <p>Musikkspiller for lokalt bibliotek med spillelister, kø og visualisering — bygget på Electron og SQLite.</p>
+          <p data-en="A music player for your local library with playlists, a queue and visualisation — built on Electron and SQLite.">Musikkspiller for lokalt bibliotek med spillelister, kø og visualisering — bygget på Electron og SQLite.</p>
         </div>
       </a>
 
       <a href="https://sindri.vardir.no" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#0d1117;display:flex;flex-direction:column;font-family:'Inter',sans-serif;"><div style="height:14px;background:#10151c;border-bottom:1px solid #262d38;display:flex;align-items:center;gap:7px;padding:0 7px;flex-shrink:0;"><span style="font-size:6.5px;color:#a8a298;">Fil</span><span style="font-size:6.5px;color:#a8a298;">Rediger</span><span style="font-size:6.5px;color:#a8a298;">Vis</span><span style="margin-left:auto;font-size:6.5px;color:#6e6960;">drone.sindri</span><span style="font-size:6.5px;color:#f0c050;">✦ Compose</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:13%;background:#10151c;border-right:1px solid #262d38;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px 5px;align-content:start;"><span style="aspect-ratio:1;background:#6dbcdb;border-radius:2px;box-shadow:0 0 0 1px #e6e1d4;animation:swatchCycle 5s steps(1) infinite;"></span><span style="aspect-ratio:1;background:#3a6e8a;border-radius:2px;"></span><span style="aspect-ratio:1;background:#9bb070;border-radius:2px;"></span><span style="aspect-ratio:1;background:#d4541e;border-radius:2px;"></span><span style="aspect-ratio:1;background:#a8a298;border-radius:2px;"></span><span style="aspect-ratio:1;background:#4a4642;border-radius:2px;"></span></div><div style="flex:1;display:flex;align-items:center;justify-content:center;background-color:#141a22;background-image:linear-gradient(rgba(110,105,96,0.22) 1px,transparent 1px),linear-gradient(90deg,rgba(110,105,96,0.22) 1px,transparent 1px);background-size:8px 8px;"><svg viewBox="0 0 14 13" width="62" height="58" shape-rendering="crispEdges" style="animation:droneBob 2.2s ease-in-out infinite;"><rect x="9" y="0" width="1" height="2" fill="#1a1a1a"/><rect x="2" y="2" width="8" height="1" fill="#1a1a1a"/><rect x="1" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="3" width="1" height="1" fill="#4a4642"/><rect x="3" y="3" width="6" height="1" fill="#6e6960"/><rect x="9" y="3" width="1" height="1" fill="#4a4642"/><rect x="10" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="4" width="1" height="1" fill="#4a4642"/><rect x="2" y="4" width="1" height="1" fill="#6e6960"/><rect x="3" y="4" width="1" height="1" fill="#a8a298"/><rect x="4" y="4" width="5" height="1" fill="#6e6960"/><rect x="9" y="4" width="1" height="1" fill="#a8a298"/><rect x="10" y="4" width="1" height="1" fill="#6e6960"/><rect x="11" y="4" width="1" height="1" fill="#4a4642"/><rect x="12" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="5" width="1" height="1" fill="#6e6960"/><rect x="2" y="5" width="1" height="1" fill="#a8a298"/><rect x="3" y="5" width="1" height="1" fill="#3a6e8a"/><rect x="4" y="5" width="4" height="1" fill="#6dbcdb"/><rect x="8" y="5" width="1" height="1" fill="#3a6e8a"/><rect x="9" y="5" width="1" height="1" fill="#a8a298"/><rect x="10" y="5" width="2" height="1" fill="#6e6960"/><rect x="12" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="6" width="1" height="1" fill="#6e6960"/><rect x="2" y="6" width="1" height="1" fill="#a8a298"/><rect x="3" y="6" width="6" height="1" fill="#6dbcdb"/><rect x="9" y="6" width="1" height="1" fill="#a8a298"/><rect x="10" y="6" width="2" height="1" fill="#6e6960"/><rect x="12" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="7" width="1" height="1" fill="#4a4642"/><rect x="2" y="7" width="1" height="1" fill="#6e6960"/><rect x="3" y="7" width="1" height="1" fill="#3a6e8a"/><rect x="4" y="7" width="4" height="1" fill="#6dbcdb"/><rect x="8" y="7" width="1" height="1" fill="#3a6e8a"/><rect x="9" y="7" width="1" height="1" fill="#a8a298"/><rect x="10" y="7" width="1" height="1" fill="#6e6960"/><rect x="11" y="7" width="1" height="1" fill="#4a4642"/><rect x="12" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="8" width="1" height="1" fill="#4a4642"/><rect x="2" y="8" width="2" height="1" fill="#6e6960"/><rect x="4" y="8" width="1" height="1" fill="#a8a298"/><rect x="5" y="8" width="2" height="1" fill="#6e6960"/><rect x="7" y="8" width="1" height="1" fill="#a8a298"/><rect x="8" y="8" width="3" height="1" fill="#6e6960"/><rect x="11" y="8" width="1" height="1" fill="#4a4642"/><rect x="12" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="9" width="1" height="1" fill="#4a4642"/><rect x="3" y="9" width="6" height="1" fill="#6e6960"/><rect x="9" y="9" width="1" height="1" fill="#4a4642"/><rect x="10" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="10" width="2" height="1" fill="#1a1a1a"/><rect x="4" y="10" width="4" height="1" fill="#d4541e"/><rect x="8" y="10" width="2" height="1" fill="#1a1a1a"/><rect x="3" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="11" width="1" height="1" fill="#d4541e"/><rect x="5" y="11" width="2" height="1" fill="#a03a0e"/><rect x="7" y="11" width="1" height="1" fill="#d4541e"/><rect x="8" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="5" y="12" width="2" height="1" fill="#d4541e"/><rect x="7" y="12" width="1" height="1" fill="#1a1a1a"/></svg></div><div style="width:24%;background:#10151c;border-left:1px solid #262d38;padding:6px 6px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:6.5px;color:#a8a298;">Lag</div><div style="font-size:7px;color:#e6e1d4;background:#1c232d;border-radius:2px;padding:2px 4px;">drone</div><div style="font-size:6.5px;color:#a8a298;margin-top:2px;">Palett</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;"><span style="aspect-ratio:1;background:#6dbcdb;border-radius:1px;"></span><span style="aspect-ratio:1;background:#3a6e8a;border-radius:1px;"></span><span style="aspect-ratio:1;background:#9bb070;border-radius:1px;"></span><span style="aspect-ratio:1;background:#5a7038;border-radius:1px;"></span><span style="aspect-ratio:1;background:#d4541e;border-radius:1px;"></span><span style="aspect-ratio:1;background:#e05555;border-radius:1px;"></span><span style="aspect-ratio:1;background:#a8a298;border-radius:1px;"></span><span style="aspect-ratio:1;background:#e6e1d4;border-radius:1px;"></span></div><div style="margin-top:auto;font-size:6px;color:#f0c050;background:rgba(240,192,80,0.1);border-radius:3px;padding:2px 4px;">✦ Forslag: 4 rammer</div></div></div><div style="height:15px;background:#10151c;border-top:1px solid #262d38;display:flex;align-items:center;gap:3px;padding:0 6px;flex-shrink:0;"><span style="width:13px;height:9px;background:#3a6e8a;border-radius:1px;box-shadow:0 0 0 1px #6dbcdb;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="margin-left:auto;font-size:6px;color:#6e6960;">120 ms · 32×32</span></div></div>
         <div class="card-body">
-          <div class="card-tag">Desktop · Pixel art</div>
+          <div class="card-tag" data-en="Desktop · Pixel art">Desktop · Pixel art</div>
           <h3>Sindri Pixel</h3>
-          <p>Pixelkunst-studio med lag, animasjonstidslinje, innebygde leksjoner og AI-komponerte rammer — bygget på Tauri.</p>
+          <p data-en="A pixel art studio with layers, an animation timeline, built-in lessons and AI-composed frames — built on Tauri.">Pixelkunst-studio med lag, animasjonstidslinje, innebygde leksjoner og AI-komponerte rammer — bygget på Tauri.</p>
         </div>
       </a>
 
-      <a href="https://github.com/MadsenDev/tunga" target="_blank" rel="noopener" class="card">
+      <a href="https://github.com/vardirhq/tunga" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:#0E1016;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:17px;background:#161922;border-bottom:1px solid #232838;display:flex;align-items:center;padding:0 9px;flex-shrink:0;"><span style="width:7px;height:7px;border-radius:50%;background:#E0605A;"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8B84A;margin-left:5px;"></span><span style="width:7px;height:7px;border-radius:50%;background:#56B86B;margin-left:5px;"></span><span style="margin:0 auto;font-size:7.5px;color:#5A6069;">tunga</span></div><div style="flex:1;padding:8px 10px;font-size:7.5px;line-height:1.65;color:#8A929C;"><div><span style="color:#65C27C;">➜</span> tunga scan</div><div style="color:#5A6069;">Found 3 candidate strings</div><div style="color:#6F7681;">Header.tsx:12 <span style="color:#9D9BF0;">JSX</span> &quot;Save&quot;</div><div style="color:#6F7681;">Search.tsx:8 <span style="color:#9D9BF0;">attr</span> &quot;Search&quot;</div><div style="margin-top:3px;color:#D77468;background:rgba(224,96,90,0.10);border-radius:3px;padding:1px 6px;animation:fadeCycle 6s ease-in-out infinite;">- &lt;button&gt;Save&lt;/button&gt;</div><div style="color:#65C27C;background:rgba(101,194,124,0.10);border-radius:3px;padding:1px 6px;animation:fadeCycle 6s ease-in-out 0.5s infinite;">+ {t(&quot;ui.header.save&quot;)}</div></div></div>
         <div class="card-body">
-          <div class="card-tag">Utviklerverktøy · i18n</div>
+          <div class="card-tag" data-en="Developer tool · i18n">Utviklerverktøy · i18n</div>
           <h3>Tunga</h3>
-          <p>Finner hardkodede UI-strenger og automatiserer i18n-migrering med trygge, lesbare kodeendringer.</p>
+          <p data-en="Finds hard-coded UI strings and automates i18n migration with safe, readable code changes.">Finner hardkodede UI-strenger og automatiserer i18n-migrering med trygge, lesbare kodeendringer.</p>
         </div>
       </a>
 
-      <a href="https://github.com/MadsenDev/friskr" target="_blank" rel="noopener" class="card">
+      <a href="https://github.com/vardirhq/friskr" target="_blank" rel="noopener" class="card">
         <div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#E7F4EC,#CFE7D7);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:128px;height:90%;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(21,160,90,0.4);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#16241B;">9:41</span><span style="font-size:6.5px;color:#16241B;">▮▮▮ ⌁</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:2px 10px 6px;"><span style="font-size:11px;font-weight:700;color:#15a05a;letter-spacing:-0.02em;">friskr</span><span style="width:14px;height:14px;border-radius:999px;background:#E3F4EA;"></span></div><div style="display:flex;gap:3px;padding:0 9px 7px;"><span style="font-size:7px;font-weight:600;color:#fff;background:#15a05a;border-radius:999px;padding:2px 7px;">Kjøl</span><span style="font-size:7px;color:#3A463E;background:#F0F3F1;border-radius:999px;padding:2px 7px;">Frys</span><span style="font-size:7px;color:#3A463E;background:#F0F3F1;border-radius:999px;padding:2px 7px;">Skap</span></div><div style="flex:1;padding:0 9px;display:flex;flex-direction:column;gap:5px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Melk</span><span style="font-size:6.5px;font-weight:600;color:#15a05a;background:#E3F4EA;border-radius:999px;padding:1px 6px;">5 d</span></div><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Kylling</span><span style="font-size:6.5px;font-weight:600;color:#C2722C;background:#FBEFDF;border-radius:999px;padding:1px 6px;animation:badgePulse 2.4s ease-in-out infinite;">I dag</span></div><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Ost</span><span style="font-size:6.5px;font-weight:600;color:#D35D50;background:#FBE7E5;border-radius:999px;padding:1px 6px;">-2 d</span></div></div><div style="display:flex;justify-content:space-around;align-items:center;padding:6px 0;border-top:1px solid #EEF2F0;"><span style="width:9px;height:9px;border-radius:2px;background:#15a05a;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span></div></div></div>
         <div class="card-body">
-          <div class="card-tag">Android · Web</div>
+          <div class="card-tag" data-en="Android · Web">Android · Web</div>
           <h3>Friskr</h3>
-          <p>Delt husholdnings-app for matlager og utløpsdatoer, med strekkode- og datoskanning. Norsk først.</p>
+          <p data-en="A shared household app for food storage and expiry dates, with barcode and date scanning. Norwegian first.">Delt husholdnings-app for matlager og utløpsdatoer, med strekkode- og datoskanning. Norsk først.</p>
         </div>
       </a>
 
     </div>
 
     <div style="display:flex;justify-content:center;margin-top:40px;">
-      <button class="btn-ghost-dark" id="projectsToggle" aria-expanded="false" aria-controls="moreProjects">Vis flere prosjekter (6)</button>
+      <button class="btn-ghost-dark" id="projectsToggle" aria-expanded="false" aria-controls="moreProjects" data-count="12">Vis flere prosjekter (12)</button>
     </div>
   </div>
 </section>
 
 <!-- PROSESS -->
 <section id="prosess" class="container" style="padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);">
-  <div class="kicker">03 · Prosess</div>
-  <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 48px;max-width:620px;">Slik jobber vi</h2>
+  <div class="kicker" data-en="03 · Process">03 · Prosess</div>
+  <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,48px);letter-spacing:-0.03em;line-height:1.05;margin:0 0 48px;max-width:620px;" data-en="How we work">Slik jobber vi</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
     <div class="process-step">
       <div class="step-num">01</div>
-      <h3>Forstå</h3>
-      <p>Vi setter oss inn i målene, brukerne og begrensningene før en linje kode skrives.</p>
+      <h3 data-en="Understand">Forstå</h3>
+      <p data-en="We get to know the goals, the users and the constraints before a line of code is written.">Vi setter oss inn i målene, brukerne og begrensningene før en linje kode skrives.</p>
     </div>
     <div class="process-step">
       <div class="step-num">02</div>
-      <h3>Forme</h3>
-      <p>Raske prototyper og tett dialog — dere ser fremdrift hver uke, ikke etter måneder.</p>
+      <h3 data-en="Shape">Forme</h3>
+      <p data-en="Quick prototypes and close dialogue — you see progress every week, not after months.">Raske prototyper og tett dialog — dere ser fremdrift hver uke, ikke etter måneder.</p>
     </div>
     <div class="process-step">
       <div class="step-num">03</div>
-      <h3>Bygge</h3>
-      <p>Ren, testet kode satt i produksjon med automatisert utrulling og overvåkning.</p>
+      <h3 data-en="Build">Bygge</h3>
+      <p data-en="Clean, tested code put into production with automated deployment and monitoring.">Ren, testet kode satt i produksjon med automatisert utrulling og overvåkning.</p>
     </div>
     <div class="process-step">
       <div class="step-num">04</div>
-      <h3>Drifte</h3>
-      <p>Vi blir værende — vedlikehold, videreutvikling og support når dere trenger det.</p>
+      <h3 data-en="Run">Drifte</h3>
+      <p data-en="We stay on — maintenance, further development and support whenever you need it.">Vi blir værende — vedlikehold, videreutvikling og support når dere trenger det.</p>
     </div>
   </div>
 </section>
@@ -360,14 +429,14 @@
 <section id="om" style="background:#E9E8E2;border-top:1px solid #E2E1DB;border-bottom:1px solid #E2E1DB;">
   <div class="container" style="padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,64px);align-items:center;">
     <div>
-      <div class="kicker">04 · Om oss</div>
-      <h2 style="font-weight:600;font-size:clamp(28px,4vw,42px);letter-spacing:-0.03em;line-height:1.1;margin:0 0 22px;">Ett studio, fullt eierskap.</h2>
-      <p style="font-size:16.5px;line-height:1.65;color:#5A5D62;margin:0 0 16px;">Vardir er et uavhengig utviklingsstudio i Halden, drevet av Christoffer Madsen. Bak hvert prosjekt står én person som eier hele veien — fra datamodell og logikk til grensesnitt og leveranse.</p>
-      <p style="font-size:16.5px;line-height:1.65;color:#5A5D62;margin:0;">Filosofien er lokal-først og brukervennlig: programvare som respekterer tiden og dataene dine, fungerer offline der det gir mening, og varer lenger enn neste trend.</p>
+      <div class="kicker" data-en="04 · About">04 · Om oss</div>
+      <h2 style="font-weight:600;font-size:clamp(28px,4vw,42px);letter-spacing:-0.03em;line-height:1.1;margin:0 0 22px;" data-en="One studio, full ownership.">Ett studio, fullt eierskap.</h2>
+      <p style="font-size:16.5px;line-height:1.65;color:#5A5D62;margin:0 0 16px;" data-en="Vardir is an independent software studio in Halden, Norway, run by Christoffer Madsen. Behind every project is one person who owns the whole way — from data model and logic to interface and delivery.">Vardir er et uavhengig utviklingsstudio i Halden, drevet av Christoffer Madsen. Bak hvert prosjekt står én person som eier hele veien — fra datamodell og logikk til grensesnitt og leveranse.</p>
+      <p style="font-size:16.5px;line-height:1.65;color:#5A5D62;margin:0;" data-en="The philosophy is local-first and user-friendly: software that respects your time and your data, works offline where it makes sense, and outlasts the next trend.">Filosofien er lokal-først og brukervennlig: programvare som respekterer tiden og dataene dine, fungerer offline der det gir mening, og varer lenger enn neste trend.</p>
     </div>
     <div style="display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;">
-      <div><div style="font-weight:600;font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em;color:#15181D;">5+</div><div style="font-size:14px;color:#6B6E73;margin-top:4px;">år erfaring</div></div>
-      <div><div style="font-weight:600;font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em;color:#15181D;">100+</div><div style="font-size:14px;color:#6B6E73;margin-top:4px;">prosjekter</div></div>
+      <div><div style="font-weight:600;font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em;color:#15181D;">5+</div><div style="font-size:14px;color:#6B6E73;margin-top:4px;" data-en="years of experience">år erfaring</div></div>
+      <div><div style="font-weight:600;font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em;color:#15181D;">100+</div><div style="font-size:14px;color:#6B6E73;margin-top:4px;" data-en="projects">prosjekter</div></div>
       <div><div style="font-weight:600;font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em;color:#15181D;">100%</div><div style="font-size:14px;color:#6B6E73;margin-top:4px;">in-house</div></div>
     </div>
   </div>
@@ -378,8 +447,8 @@
   <div style="background:#5856E0;border-radius:28px;padding:clamp(40px,6vw,80px);text-align:center;position:relative;overflow:hidden;">
     <svg viewBox="0 0 100 100" width="360" height="360" style="position:absolute;left:-100px;bottom:-130px;opacity:0.12;pointer-events:none;"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#fff" fill-rule="evenodd"/></svg>
     <div style="position:relative;z-index:1;">
-      <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,52px);letter-spacing:-0.03em;line-height:1.05;color:#fff;margin:0 0 18px;text-wrap:balance;">Har du noe som bør bygges?</h2>
-      <p style="font-size:clamp(16px,2vw,19px);line-height:1.55;color:rgba(255,255,255,0.85);margin:0 auto 34px;max-width:480px;">Fortell oss kort om prosjektet, så svarer vi innen en arbeidsdag.</p>
+      <h2 style="font-weight:600;font-size:clamp(30px,4.5vw,52px);letter-spacing:-0.03em;line-height:1.05;color:#fff;margin:0 0 18px;text-wrap:balance;" data-en="Got something that should be built?">Har du noe som bør bygges?</h2>
+      <p style="font-size:clamp(16px,2vw,19px);line-height:1.55;color:rgba(255,255,255,0.85);margin:0 auto 34px;max-width:480px;" data-en="Tell us briefly about the project, and we&#x27;ll reply within one working day.">Fortell oss kort om prosjektet, så svarer vi innen en arbeidsdag.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
         <a href="mailto:chris@vardir.no" style="font-size:16px;font-weight:500;color:#5856E0;background:#fff;border-radius:12px;padding:15px 32px;">chris@vardir.no</a>
         <a href="tel:+4790244044" style="font-size:16px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,0.5);border-radius:12px;padding:15px 32px;">+47 902 44 044</a>
@@ -395,11 +464,11 @@
       <svg viewBox="0 0 100 100" width="28" height="28"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="#15181D" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg>
       <span style="font-size:18px;">Vardir</span>
     </a>
-    <div style="font-family:'Space Mono',monospace;font-size:12px;color:#85857E;letter-spacing:0.04em;">Halden, Norge · © 2026 Vardir</div>
+    <div style="font-family:'Space Mono',monospace;font-size:12px;color:#85857E;letter-spacing:0.04em;" data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</div>
     <div style="display:flex;gap:22px;">
-      <a href="#tjenester" style="font-size:14px;color:#6B6E73;">Tjenester</a>
-      <a href="#arbeid" style="font-size:14px;color:#6B6E73;">Arbeid</a>
-      <a href="#kontakt" style="font-size:14px;color:#6B6E73;">Kontakt</a>
+      <a href="#tjenester" style="font-size:14px;color:#6B6E73;" data-en="Services">Tjenester</a>
+      <a href="#arbeid" style="font-size:14px;color:#6B6E73;" data-en="Work">Arbeid</a>
+      <a href="#kontakt" style="font-size:14px;color:#6B6E73;" data-en="Contact">Kontakt</a>
     </div>
     <div style="flex-basis:100%;text-align:center;font-family:'Space Mono',monospace;font-size:12px;color:#85857E;letter-spacing:0.04em;">Vardir Madsen · Org.nr. 927 840 480</div>
   </div>
