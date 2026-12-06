@@ -35,13 +35,13 @@
   var TEXT = {
     no: {
       title: 'Vardir — Web og programvare fra Halden',
-      description: 'Vardir er et uavhengig utviklingsstudio i Halden. Vi bygger web og programvare som varer — fra idé til drift, med fullt eierskap og lokal-først filosofi.',
+      description: 'Vardir er et uavhengig utviklingsstudio i Halden. Programvare som varer, fra én utvikler — web, mobil og desktop, fra idé til ferdig produkt. Lokal-først der det gir mening.',
       more: 'Vis flere prosjekter', fewer: 'Vis færre prosjekter', menu: 'Meny', skip: 'Klikk for å hoppe over',
       toggle: 'EN', toggleLabel: 'View this page in English', toggleLang: 'en'
     },
     en: {
       title: 'Vardir — Web and software from Halden, Norway',
-      description: 'Vardir is an independent software studio in Halden, Norway. We build web and software that lasts — from idea to operation, with full ownership and a local-first philosophy.',
+      description: 'Vardir is an independent software studio in Halden, Norway. Software that lasts, from one developer — web, mobile and desktop, from idea to finished product. Local-first where it makes sense.',
       more: 'Show more projects', fewer: 'Show fewer projects', menu: 'Menu', skip: 'Click to skip',
       toggle: 'NO', toggleLabel: 'Vis siden på norsk', toggleLang: 'nb'
     }
