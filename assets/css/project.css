@@ -44,6 +44,11 @@ body {
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 
+.hero-name, .section-head h2, .feat h3, .final h2 {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
