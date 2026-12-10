@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Vitni — Every claim has a source. · Vardir" data-desc-en="A local-first workbench for structured investigations: entities, sourced claims and a timeline.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitni — Hver påstand har en kilde. · Vardir</title>
+<meta name="description" content="En lokal-først arbeidsbenk for strukturerte etterforskninger: entiteter, kildebelagte påstander og tidslinje.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/vitni/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/vitni/">
+<meta property="og:title" content="Vitni — Hver påstand har en kilde.">
+<meta property="og:description" content="En lokal-først arbeidsbenk for strukturerte etterforskninger: entiteter, kildebelagte påstander og tidslinje.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --surface:#111c33; --line:#1e293b;
+  --accent:#38bdf8; --accent-ink:#0f172a; --accent-2:#fbbf24; --hero-bg:#0b1220; --hero-fg:#f1f5f9; --hero-muted:#94a3b8;
+  --band-bg:#0b1220; --band-fg:#e2e8f0;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:12px; --radius-sm:8px; --shot-radius:10px;
+  --shot-shadow:0 0 0 1px #1e293b, 0 50px 90px -40px rgba(56,189,248,0.35);
+}
+.vgraph { position:absolute; left:-40px; bottom:-60px; width:560px; height:420px; opacity:0.45; }
+.vgraph line { stroke:#334155; stroke-width:1.2; stroke-dasharray:3 4; }
+.vgraph circle { fill:#1e293b; stroke:#475569; }
+.nd { width:12px; height:12px; border-radius:999px; display:inline-block; }
+.hero-name::after { content:'verified'; font-family:'Inter',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; color:#0f172a; background:#38bdf8; border-radius:5px; padding:3px 9px; margin-left:16px; vertical-align:0.6em; }
+.statement { border-top:1px solid #1e293b; border-bottom:1px solid #1e293b; background-image:radial-gradient(#1e293b 1px,transparent 1.5px); background-size:26px 26px; }
+.statement p { color:#f1f5f9; }
+.final { background:#38bdf8; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-vitni layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/vitni" target="_blank" rel="noopener">Vitni ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><svg class="vgraph" viewBox="0 0 560 420"><line x1="80" y1="80" x2="260" y2="200"/><line x1="420" y1="60" x2="260" y2="200"/><line x1="260" y1="200" x2="460" y2="300"/><line x1="260" y1="200" x2="140" y2="340"/><circle cx="80" cy="80" r="10"/><circle cx="420" cy="60" r="10" style="fill:#38bdf8;stroke:none"/><circle cx="460" cy="300" r="10"/><circle cx="140" cy="340" r="10" style="fill:#fbbf24;stroke:none"/><circle cx="260" cy="200" r="16" style="fill:#38bdf8;stroke:none"/></svg></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Desktop · Investigation">Desktop · Etterforskning</div>
+      <h1 class="hero-name">Vitni</h1>
+      <p class="hero-tagline" data-en="Every claim has a source.">Hver påstand har en kilde.</p>
+      <p class="hero-lead" data-en="A local-first workbench for structured investigations: entities, sourced claims and a timeline.">En lokal-først arbeidsbenk for strukturerte etterforskninger: entiteter, kildebelagte påstander og tidslinje.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/vitni" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0f172a;display:flex;flex-direction:column;font-family:'Inter',sans-serif;"><div style="height:15px;background:#0b1220;border-bottom:1px solid #1e293b;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#334155;"></span><span style="width:6px;height:6px;border-radius:50%;background:#334155;margin-left:4px;"></span><span style="width:6px;height:6px;border-radius:50%;background:#334155;margin-left:4px;"></span><span style="margin:0 auto;font-size:7px;color:#64748b;">Vitni · Glass Harbor</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:20%;background:#0b1220;border-right:1px solid #1e293b;padding:7px 5px;display:flex;flex-direction:column;gap:5px;"><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#fbbf24;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div><div style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:999px;background:#34d399;"></span><span style="height:3px;flex:1;background:#1e293b;border-radius:2px;"></span></div></div><div style="flex:1;position:relative;background:#0f172a;"><svg viewBox="0 0 120 88" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;"><line x1="28" y1="24" x2="60" y2="46" stroke="#334155" stroke-width="1.2"/><line x1="86" y1="20" x2="60" y2="46" stroke="#334155" stroke-width="1.2"/><line x1="60" y1="46" x2="96" y2="60" stroke="#334155" stroke-width="1.2"/><line x1="60" y1="46" x2="40" y2="72" stroke="#334155" stroke-width="1.2"/><circle cx="28" cy="24" r="4" fill="#1e293b" stroke="#475569"/><circle cx="86" cy="20" r="4" fill="#38bdf8"/><circle cx="96" cy="60" r="4" fill="#1e293b" stroke="#475569"/><circle cx="40" cy="72" r="4" fill="#1e293b" stroke="#475569"/><circle cx="60" cy="46" r="6.5" fill="#38bdf8" style="animation:nodePulse 3s ease-in-out infinite;"/></svg></div><div style="width:24%;background:#0b1220;border-left:1px solid #1e293b;padding:7px 6px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:6.5px;letter-spacing:0.1em;color:#64748b;text-transform:uppercase;">Inspector</div><div style="height:3px;width:90%;background:#1e293b;border-radius:2px;"></div><div style="height:3px;width:70%;background:#1e293b;border-radius:2px;"></div><div style="font-size:6.5px;color:#0f172a;background:#38bdf8;border-radius:3px;padding:1px 5px;align-self:flex-start;font-weight:600;">verified</div></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Who. What. When. And how we know.">Hvem. Hva. Når. Og hvordan vi vet det.</p>
+    <small data-en="Glass Harbor · verified">Glass Harbor · verifisert</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Structure for cases that aren&#x27;t simple.">Struktur for saker som ikke er enkle.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="nd" style="background:#38bdf8"></span></div>
+        <h3 data-en="Entities">Entiteter</h3>
+        <p data-en="People, places, organisations and things — and how they connect.">Personer, steder, organisasjoner og ting — og hvordan de henger sammen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="nd" style="background:#fbbf24"></span></div>
+        <h3 data-en="Sourced claims">Kildebelagte påstander</h3>
+        <p data-en="Every claim is tied to its source, so you always know what it rests on.">Hver påstand knyttes til kilden sin, så du alltid vet hva den bygger på.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="nd" style="background:#34d399"></span></div>
+        <h3 data-en="Timeline">Tidslinje</h3>
+        <p data-en="See events in order, and where the picture has gaps.">Se hendelsene i rekkefølge og hvor bildet har hull.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="nd" style="background:#e2e8f0"></span></div>
+        <h3 data-en="Local-first">Lokal-først</h3>
+        <p data-en="The case lives on your machine. Sensitive data never leaves it.">Saken ligger på din maskin. Sensitive data forlater den ikke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Desktop</dd></div>
+      <div class="spec"><dt>Data</dt><dd data-en="Local">Lokalt</dd></div>
+      <div class="spec"><dt data-en="Model">Modell</dt><dd data-en="Entities · claims · sources">Entiteter · påstander · kilder</dd></div>
+      <div class="spec"><dt data-en="Source">Kildekode</dt><dd>GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Follow the sources.">Følg kildene.</h2>
+    <p data-en="Vitni is made by Vardir, an independent software studio in Halden, Norway.">Vitni er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/vitni" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../nuvibe/"><span data-en="Desktop · Music">Desktop · Musikk</span><strong>Nuvibe</strong></a>
+      <a class="more-card" href="../sindri-pixel/"><span>Desktop · Pixel art</span><strong>Sindri Pixel</strong></a>
+      <a class="more-card" href="../tunga/"><span data-en="Developer tool · i18n">Utviklerverktøy · i18n</span><strong>Tunga</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

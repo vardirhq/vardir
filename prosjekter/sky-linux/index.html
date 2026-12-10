@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Sky Linux — Telia Sky and Jottacloud, finally on Linux. · Vardir" data-desc-en="Browse your files, sync folders and back up automatically — in a proper desktop app.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Linux — Telia Sky og Jottacloud, endelig på Linux. · Vardir</title>
+<meta name="description" content="Bla i filene, synkroniser mapper og ta automatisk sikkerhetskopi — i et ordentlig skrivebordsprogram.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/sky-linux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/sky-linux/">
+<meta property="og:title" content="Sky Linux — Telia Sky og Jottacloud, endelig på Linux.">
+<meta property="og:description" content="Bla i filene, synkroniser mapper og ta automatisk sikkerhetskopi — i et ordentlig skrivebordsprogram.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#F5F8FC; --fg:#1E2733; --muted:#5A6778; --surface:#FFFFFF; --line:#DCE4EE;
+  --accent:#3B6FB6; --accent-ink:#FFFFFF; --hero-bg:#DCE8F6; --hero-fg:#14202E; --hero-muted:#4A5568;
+  --band-bg:#3B6FB6; --band-fg:#FFFFFF;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:16px; --radius-sm:10px; --shot-radius:14px;
+  --shot-shadow:0 40px 80px -30px rgba(30,60,110,0.55);
+}
+.hero { background:linear-gradient(160deg,#E8F0FA,#C4D6EE); }
+.cloud { position:absolute; border-radius:999px; background:#fff; filter:blur(2px); opacity:0.75; animation:drift 18s ease-in-out infinite; }
+.cloud::before, .cloud::after { content:''; position:absolute; background:#fff; border-radius:50%; }
+.cloud::before { width:55%; height:160%; left:15%; bottom:30%; }
+.cloud::after { width:40%; height:130%; right:12%; bottom:25%; }
+.feat { box-shadow:0 10px 30px -18px rgba(30,60,110,0.35); border-color:transparent; }
+.feat-mark { width:40px; height:40px; justify-content:center; border-radius:10px; background:#E8F0FA; font-size:18px; }
+.statement { background:linear-gradient(135deg,#3B6FB6,#2A5490); }
+.final { background:linear-gradient(160deg,#C4D6EE,#DCE8F6); color:#14202E; --accent-ink:#14202E; }
+.final .btn-main { color:#fff; background:#3B6FB6; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-sky-linux layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/sky-linux" target="_blank" rel="noopener">Sky Linux ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><span class="cloud" style="width:220px;height:60px;left:4%;top:68%"></span>
+<span class="cloud" style="width:300px;height:80px;right:-60px;top:12%;animation-delay:-6s"></span>
+<span class="cloud" style="width:160px;height:44px;left:38%;top:8%;animation-delay:-11s"></span></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Linux · Cloud storage">Linux · Skylagring</div>
+      <h1 class="hero-name">Sky Linux</h1>
+      <p class="hero-tagline" data-en="Telia Sky and Jottacloud, finally on Linux.">Telia Sky og Jottacloud, endelig på Linux.</p>
+      <p class="hero-lead" data-en="Browse your files, sync folders and back up automatically — in a proper desktop app.">Bla i filene, synkroniser mapper og ta automatisk sikkerhetskopi — i et ordentlig skrivebordsprogram.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/sky-linux" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#DCE8F6,#C4D6EE);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:88%;height:84%;background:#fff;border-radius:9px;box-shadow:0 12px 30px -10px rgba(30,60,110,0.45);overflow:hidden;display:flex;flex-direction:column;"><div style="height:16px;background:#F4F7FB;border-bottom:1px solid #E3E9F1;display:flex;align-items:center;padding:0 8px;gap:4px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#D5DCE6;"></span><span style="width:6px;height:6px;border-radius:50%;background:#D5DCE6;"></span><span style="margin:0 auto;font-size:7px;font-weight:600;color:#4A5568;">Sky Linux</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:27%;background:#F7F9FC;border-right:1px solid #E3E9F1;padding:7px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:7px;font-weight:600;color:#fff;background:#3B6FB6;border-radius:3px;padding:2px 5px;">Synk</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Arkiv</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Bilder</div><div style="font-size:7px;color:#4A5568;padding:0 5px;">Delt</div><div style="margin-top:auto;font-size:6px;color:#8792A2;padding:0 5px;">● Synkronisert</div></div><div style="flex:1;padding:7px 9px;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#7FA7D8;"></span><span style="font-size:7.5px;color:#1E2733;">Dokumenter</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">i dag</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#7FA7D8;"></span><span style="font-size:7.5px;color:#1E2733;">Bilder 2026</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">i går</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#E07B6A;"></span><span style="font-size:7.5px;color:#1E2733;">faktura-nov.pdf</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">212 kB</span></div><div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #EDF1F6;"><span style="width:9px;height:9px;border-radius:2px;background:#9AA5B4;"></span><span style="font-size:7.5px;color:#1E2733;">notater.md</span><span style="margin-left:auto;font-size:6.5px;color:#8792A2;">4 kB</span></div><div style="margin-top:auto;font-size:6.5px;color:#4A5568;display:flex;justify-content:space-between;"><span>Laster opp 3 filer</span><span style="color:#8792A2;">12 MB/s</span></div><div style="height:3px;background:#E3E9F1;border-radius:2px;margin-top:3px;overflow:hidden;"><span style="display:block;width:62%;height:100%;background:#3B6FB6;animation:badgePulse 2.4s ease-in-out infinite;"></span></div></div></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Your files in the cloud. Your desktop on Linux. Now they talk to each other.">Filene dine i skyen. Skrivebordet ditt på Linux. Nå snakker de sammen.</p>
+    <small data-en="Uploading 3 files · 12 MB/s">Laster opp 3 filer · 12 MB/s</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Your cloud storage, as part of the machine.">Skylagringen din, som en del av maskinen.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▦</div>
+        <h3 data-en="Browse your files">Bla i filene</h3>
+        <p data-en="See and open everything you&#x27;ve stored, sorted and searchable.">Se og åpne alt du har lagret, sortert og søkbart.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⇅</div>
+        <h3 data-en="Sync folders">Synkroniser mapper</h3>
+        <p data-en="Pick folders to keep identical on your machine and in the cloud.">Velg mapper som holdes like på maskinen og i skyen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">↺</div>
+        <h3 data-en="Automatic backup">Automatisk sikkerhetskopi</h3>
+        <p data-en="Copy important files up regularly, without thinking about it.">Kopier viktige filer opp jevnlig, uten å tenke på det.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◎</div>
+        <h3 data-en="Independent">Uavhengig</h3>
+        <p data-en="A standalone project, not affiliated with Telia or Jottacloud.">Et frittstående prosjekt, ikke tilknyttet Telia eller Jottacloud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Linux</dd></div>
+      <div class="spec"><dt data-en="Services">Tjenester</dt><dd>Telia Sky · Jottacloud</dd></div>
+      <div class="spec"><dt data-en="Source">Kildekode</dt><dd>GitHub</dd></div>
+      <div class="spec"><dt>Status</dt><dd data-en="Independent project">Uavhengig prosjekt</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Ready to sync.">Klar for synk.</h2>
+    <p data-en="Sky Linux is made by Vardir, an independent software studio in Halden, Norway.">Sky Linux er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/sky-linux" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../startpage/"><span data-en="Browser · New tab">Nettleser · Ny fane</span><strong>Startpage</strong></a>
+      <a class="more-card" href="../geyma/"><span data-en="Desktop · File manager">Desktop · Filbehandler</span><strong>Geyma</strong></a>
+      <a class="more-card" href="../fattern/"><span data-en="Local-first · Invoicing">Lokal-først · Faktura</span><strong>Fattern</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+    <div class="pfoot-note" data-en="Sky Linux is an independent project and is not affiliated with, endorsed by or supported by Telia or Jottacloud.">Sky Linux er et uavhengig prosjekt og er ikke tilknyttet, godkjent av eller støttet av Telia eller Jottacloud.</div>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

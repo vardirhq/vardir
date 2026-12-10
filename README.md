@@ -8,10 +8,24 @@ Statisk side (ren HTML/CSS/JS, ingen byggesteg), publisert med GitHub Pages.
 
 ```
 index.html                     Hele siden (norsk one-pager med engelsk språkvalg)
+prosjekter/<slug>/index.html   Én reklameside per prosjekt (generert, se under)
 assets/css/style.css           Designsystem, keyframes og splash-animasjon
+assets/css/project.css         Felles skjelett for prosjektsidene
 assets/js/main.js              Splash-livssyklus, språkvalg, mobilmeny, prosjekt-toggle
+assets/js/project.js           Språkvalg på prosjektsidene
+tools/build_projects.py        Genererer prosjektsidene
 assets/img/                    Logo, favicon, og:image
 .github/workflows/deploy-pages.yml   Pages-deploy fra main
+```
+
+## Prosjektsider
+
+Hvert prosjekt har sin egen side under `prosjekter/<slug>/`, med prosjektets egne farger, fonter og visuelle særpreg. Kortene på forsiden lenker dit, og sidene lenker videre til selve prosjektet.
+
+Sidene er vanlig statisk HTML som ligger i repoet, men de genereres fra dataene i `tools/build_projects.py` (tekst på norsk og engelsk, tema, egen CSS og bakgrunn per prosjekt). Skjermbildet øverst er det samme som prosjektkortet på forsiden og leses fra `index.html`. Etter endringer:
+
+```sh
+python3 tools/build_projects.py
 ```
 
 ## Splash

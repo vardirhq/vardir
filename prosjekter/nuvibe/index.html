@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Nuvibe — Your own library, played beautifully. · Vardir" data-desc-en="A music player for your local library with playlists, a queue and visualisation — built on Electron and SQLite.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvibe — Ditt eget bibliotek, spilt vakkert. · Vardir</title>
+<meta name="description" content="Musikkspiller for lokalt bibliotek med spillelister, kø og visualisering — bygget på Electron og SQLite.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/nuvibe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/nuvibe/">
+<meta property="og:title" content="Nuvibe — Ditt eget bibliotek, spilt vakkert.">
+<meta property="og:description" content="Musikkspiller for lokalt bibliotek med spillelister, kø og visualisering — bygget på Electron og SQLite.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#070810; --fg:#F4F4F5; --muted:#a1a1aa; --surface:rgba(255,255,255,0.04); --line:rgba(255,255,255,0.08);
+  --accent:#6366f1; --accent-ink:#FFFFFF; --accent-2:#ec4899; --hero-bg:#070810; --hero-fg:#FFFFFF; --hero-muted:#a1a1aa;
+  --band-bg:#0d1020; --band-fg:#F4F4F5;
+  --font-display:'Fraunces',serif; --font-body:'IBM Plex Sans',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  --display-weight:700; --display-tracking:-0.035em; --radius:18px; --radius-sm:999px; --shot-radius:16px;
+  --shot-shadow:0 50px 100px -40px rgba(99,102,241,0.7);
+}
+.blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.55; animation:drift 16s ease-in-out infinite; }
+.hero-name { background:linear-gradient(120deg,#fff 20%,#a5a8ff 55%,#ec4899); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:italic; }
+.btn-main { background:linear-gradient(135deg,#6366f1,#ec4899); }
+.feat { backdrop-filter:blur(10px); background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.015)); }
+.feat-mark { width:42px; height:42px; border-radius:50%; justify-content:center; font-size:18px; color:#fff; background:linear-gradient(135deg,#6366f1,#ec4899); }
+.eq { display:inline-flex; align-items:flex-end; gap:3px; height:22px; margin-left:12px; vertical-align:middle; }
+.eq i { width:4px; border-radius:2px; background:#ec4899; }
+.eq i:nth-child(1) { animation:eq1 0.9s ease-in-out infinite; }
+.eq i:nth-child(2) { animation:eq2 0.7s ease-in-out infinite; background:#6366f1; }
+.eq i:nth-child(3) { animation:eq3 1.1s ease-in-out infinite; }
+.statement { background:linear-gradient(135deg,#0d1020,#1a1035); }
+.statement p { font-weight:600; font-style:italic; }
+.final { background:linear-gradient(135deg,#6366f1,#ec4899); }
+.final h2 { font-style:italic; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-nuvibe layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://nuvibe.vardir.no" target="_blank" rel="noopener">Nuvibe ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><span class="blob" style="width:480px;height:480px;right:5%;top:10%;background:#6366f1"></span><span class="blob" style="width:380px;height:380px;right:-6%;top:40%;background:#ec4899;animation-delay:-7s"></span><span class="blob" style="width:300px;height:300px;left:-6%;bottom:-10%;background:#4338ca;animation-delay:-3s"></span></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Desktop · Music">Desktop · Musikk</div>
+      <h1 class="hero-name">Nuvibe</h1>
+      <p class="hero-tagline" data-en="Your own library, played beautifully.">Ditt eget bibliotek, spilt vakkert.</p>
+      <p class="hero-lead" data-en="A music player for your local library with playlists, a queue and visualisation — built on Electron and SQLite.">Musikkspiller for lokalt bibliotek med spillelister, kø og visualisering — bygget på Electron og SQLite.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://nuvibe.vardir.no" target="_blank" rel="noopener"><span data-en="Visit nuvibe.vardir.no">Besøk nuvibe.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#070810 0%,#0d1020 60%,#0a0b14 100%);display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;"><div style="flex:1;display:flex;min-height:0;"><div style="width:28%;background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01));border-right:1px solid rgba(255,255,255,0.06);padding:9px 8px;display:flex;flex-direction:column;gap:5px;"><div style="font-family:'Fraunces',serif;font-size:9px;font-weight:700;color:#fff;margin-bottom:2px;">Bibliotek</div><div style="font-size:7.5px;color:#a1a1aa;">Sanger</div><div style="font-size:7.5px;color:#fff;background:rgba(99,102,241,0.18);border-radius:3px;padding:2px 5px;">Album</div><div style="font-size:7.5px;color:#a1a1aa;">Spillelister</div><div style="height:1px;background:rgba(255,255,255,0.06);margin:2px 0;"></div><div style="font-size:7.5px;color:#a1a1aa;">Nattlys</div><div style="font-size:7.5px;color:#a1a1aa;">Aurora EP</div></div><div style="flex:1;padding:10px 11px;display:flex;gap:9px;align-items:center;"><div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 8px 18px -6px rgba(99,102,241,0.7);flex-shrink:0;"></div><div style="display:flex;flex-direction:column;gap:3px;"><div style="font-family:'Fraunces',serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:-0.02em;">Nattlys</div><div style="font-size:8px;color:#a1a1aa;">Aurora</div></div></div></div><div style="height:24px;background:rgba(11,12,21,0.72);border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;padding:0 11px;flex-shrink:0;"><span style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#ec4899);flex-shrink:0;"></span><span style="font-size:7px;color:#fff;">Nattlys</span><span style="display:flex;align-items:flex-end;gap:1.5px;height:10px;margin-left:4px;"><span style="width:2px;background:#ec4899;border-radius:1px;animation:eq1 0.9s ease-in-out infinite;"></span><span style="width:2px;background:#6366f1;border-radius:1px;animation:eq2 0.7s ease-in-out infinite;"></span><span style="width:2px;background:#ec4899;border-radius:1px;animation:eq3 1.1s ease-in-out infinite;"></span></span><span style="color:#a1a1aa;font-size:8px;margin-left:auto;">◁◁</span><span style="width:14px;height:14px;border-radius:999px;background:#6366f1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:6px;">▶</span><span style="color:#a1a1aa;font-size:8px;">▷▷</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="The files you own. The albums you&#x27;ve collected. Finally in a player that takes them seriously.">Filene du eier. Albumene du har samlet. Endelig i en spiller som tar dem på alvor.<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <small data-en="Now playing · Nattlys — Aurora">Nå spilles · Nattlys — Aurora</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Made for music you actually own.">Laget for musikk du faktisk har.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">♪</div>
+        <h3 data-en="Local library">Lokalt bibliotek</h3>
+        <p data-en="Songs, albums and artists from your own files, quickly indexed.">Sanger, album og artister fra dine egne filer, raskt indeksert.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">≡</div>
+        <h3 data-en="Playlists and queue">Spillelister og kø</h3>
+        <p data-en="Make playlists and build the queue exactly how you want it.">Lag spillelister og bygg køen akkurat slik du vil ha den.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◠</div>
+        <h3 data-en="Visualisation">Visualisering</h3>
+        <p data-en="See the music as it plays.">Se musikken mens den spilles.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◆</div>
+        <h3 data-en="Electron and SQLite">Electron og SQLite</h3>
+        <p data-en="A desktop app with a real database under the hood.">Et skrivebordsprogram med en ekte database under panseret.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Desktop</dd></div>
+      <div class="spec"><dt data-en="Library">Bibliotek</dt><dd data-en="Local files">Lokale filer</dd></div>
+      <div class="spec"><dt data-en="Built with">Bygget med</dt><dd>Electron · SQLite</dd></div>
+      <div class="spec"><dt data-en="Address">Adresse</dt><dd>nuvibe.vardir.no</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Press play.">Trykk play.</h2>
+    <p data-en="Nuvibe is made by Vardir, an independent software studio in Halden, Norway.">Nuvibe er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://nuvibe.vardir.no" target="_blank" rel="noopener"><span data-en="Visit nuvibe.vardir.no">Besøk nuvibe.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../sindri-pixel/"><span>Desktop · Pixel art</span><strong>Sindri Pixel</strong></a>
+      <a class="more-card" href="../tunga/"><span data-en="Developer tool · i18n">Utviklerverktøy · i18n</span><strong>Tunga</strong></a>
+      <a class="more-card" href="../friskr/"><span>Android · Web</span><strong>friskr</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

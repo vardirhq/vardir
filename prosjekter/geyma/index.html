@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Geyma — The file manager that remembers. · Vardir" data-desc-en="Activity history, working sets, SFTP and SMB as ordinary folders — and local AI, no cloud.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geyma — Filbehandleren som husker. · Vardir</title>
+<meta name="description" content="Aktivitetshistorikk, arbeidssett, SFTP og SMB som vanlige mapper — og lokal AI, uten sky.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/geyma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/geyma/">
+<meta property="og:title" content="Geyma — Filbehandleren som husker.">
+<meta property="og:description" content="Aktivitetshistorikk, arbeidssett, SFTP og SMB som vanlige mapper — og lokal AI, uten sky.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#F3EEE4; --fg:#211D17; --muted:#6F6551; --surface:#FBF8F2; --line:rgba(33,29,23,0.12);
+  --accent:#2C6E49; --accent-ink:#FBF8F2; --accent-2:#B4562E; --hero-bg:#EFE9DE; --hero-fg:#211D17; --hero-muted:#5F5849;
+  --band-bg:#211D17; --band-fg:#EFE9DE;
+  --font-display:'Hanken Grotesk',sans-serif; --font-body:'Hanken Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:14px; --radius-sm:10px; --shot-radius:12px;
+  --shot-shadow:0 0 0 1px rgba(33,29,23,0.12), 0 40px 70px -32px rgba(33,29,23,0.45);
+}
+.hero-backdrop { background-image:radial-gradient(rgba(33,29,23,0.13) 1px,transparent 1.5px); background-size:22px 22px; mask-image:linear-gradient(90deg,transparent,#000 60%); }
+.eyebrow { color:#B4562E; }
+.feat { border-left:3px solid #2C6E49; }
+.feat:nth-child(even) { border-left-color:#B4562E; }
+.feat-mark { font-size:18px; }
+.feat:nth-child(even) .feat-mark { color:#B4562E; }
+.statement p { font-weight:600; }
+.statement small { color:#D9C79B; opacity:1; }
+.final { background:#2C6E49; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-geyma layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://geyma.vardir.no" target="_blank" rel="noopener">Geyma ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Desktop · File manager">Desktop · Filbehandler</div>
+      <h1 class="hero-name">Geyma</h1>
+      <p class="hero-tagline" data-en="The file manager that remembers.">Filbehandleren som husker.</p>
+      <p class="hero-lead" data-en="Activity history, working sets, SFTP and SMB as ordinary folders — and local AI, no cloud.">Aktivitetshistorikk, arbeidssett, SFTP og SMB som vanlige mapper — og lokal AI, uten sky.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://geyma.vardir.no" target="_blank" rel="noopener"><span data-en="Visit geyma.vardir.no">Besøk geyma.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="../geyma-mobile/"><span>Geyma for Android</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#EFE9DE;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;">
+          <div style="height:16px;background:#E7E0D2;border-bottom:1px solid rgba(33,29,23,0.1);display:flex;align-items:center;gap:5px;padding:0 8px;flex-shrink:0;">
+            <span style="font-size:7.5px;font-weight:700;color:#211D17;letter-spacing:0.02em;">Geyma</span>
+            <span style="font-size:6.5px;color:#211D17;background:#FBF8F2;border:1px solid rgba(33,29,23,0.12);border-radius:4px;padding:1px 6px;">Home</span>
+            <span style="font-size:6.5px;color:#7E7359;padding:1px 6px;">NAS · smb</span>
+            <span style="margin-left:auto;font-size:6.5px;color:#7E7359;background:#F3EEE4;border:1px solid rgba(33,29,23,0.1);border-radius:999px;padding:1px 7px;">Søk…</span>
+          </div>
+          <div style="flex:1;display:flex;min-height:0;">
+            <div style="width:27%;background:#E7E0D2;border-right:1px solid rgba(33,29,23,0.1);padding:7px 6px;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:6px;letter-spacing:0.12em;text-transform:uppercase;color:#7E7359;">Steder</div>
+              <div style="font-size:7px;color:#211D17;background:rgba(44,110,73,0.14);border-radius:3px;padding:2px 5px;">Hjem</div>
+              <div style="font-size:7px;color:#5F5849;padding:0 5px;">Dokumenter</div>
+              <div style="font-size:6px;letter-spacing:0.12em;text-transform:uppercase;color:#7E7359;margin-top:3px;">Arbeidssett</div>
+              <div style="display:flex;align-items:center;gap:4px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:2px;background:#2C6E49;"></span><span style="font-size:7px;color:#5F5849;">Faktura Q3</span></div>
+              <div style="display:flex;align-items:center;gap:4px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:2px;background:#B4562E;"></span><span style="font-size:7px;color:#5F5849;">Skisser ✦</span></div>
+            </div>
+            <div style="flex:1;background:#F3EEE4;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;">
+              <div style="background:#FBF8F2;border:1px solid rgba(33,29,23,0.1);border-radius:5px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="width:14px;height:11px;border-radius:2px;background:#D9C79B;"></span><span style="font-size:6px;color:#211D17;">Prosjekter</span></div>
+              <div style="background:#FBF8F2;border:1px solid rgba(33,29,23,0.1);border-radius:5px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="width:12px;height:12px;border-radius:2px;background:#8FAE9B;"></span><span style="font-size:6px;color:#211D17;">notat.md</span></div>
+              <div style="border:1px dashed rgba(33,29,23,0.3);border-radius:5px;animation:ghostPulse 2.6s ease-in-out infinite;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"><span style="font-size:6px;color:#7E7359;">avtale.pdf</span><span style="font-size:5.5px;color:#2C6E49;">→ ~/Arkiv</span></div>
+              <div style="background:#FBF8F2;border:1.5px solid #2C6E49;border-radius:5px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="width:12px;height:12px;border-radius:2px;background:#C6A2B8;"></span><span style="font-size:6px;color:#211D17;">foto.png</span></div>
+              <div style="background:#FBF8F2;border:1px solid rgba(33,29,23,0.1);border-radius:5px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="width:12px;height:12px;border-radius:2px;background:#B0B7C4;"></span><span style="font-size:6px;color:#211D17;">arkiv.zip</span></div>
+            </div>
+            <div style="width:24%;background:#FBF8F2;border-left:1px solid rgba(33,29,23,0.1);padding:7px 6px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:100%;aspect-ratio:4/3;border-radius:3px;background:#C6A2B8;"></div>
+              <div style="font-size:6.5px;font-weight:700;color:#211D17;">foto.png</div>
+              <div style="font-size:6px;letter-spacing:0.1em;text-transform:uppercase;color:#7E7359;margin-top:2px;">Historikk</div>
+              <div style="font-size:5.5px;color:#5F5849;line-height:1.6;">Flyttet hit · i går<br>Omdøpt · 2. jul<br>Stjerne ★ · 28. jun</div>
+            </div>
+          </div>
+        </div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Moved here yesterday. Renamed 2 July. Starred 28 June. Every file has a story.">Flyttet hit i går. Omdøpt 2. juli. Stjernemerket 28. juni. Hver fil har en historie.</p>
+    <small data-en="foto.png · history">foto.png · historikk</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Folders are good. Memory is better.">Mapper er bra. Hukommelse er bedre.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◷</div>
+        <h3 data-en="Activity history">Aktivitetshistorikk</h3>
+        <p data-en="Geyma remembers what happened to your files: when they arrived, were moved and renamed.">Geyma husker hva som skjedde med filene dine: når de kom, ble flyttet og omdøpt.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▤</div>
+        <h3 data-en="Working sets">Arbeidssett</h3>
+        <p data-en="Gather files from anywhere into one set for the task you&#x27;re working on now.">Samle filer fra hvor som helst i ett sett for oppgaven du jobber med nå.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⇄</div>
+        <h3 data-en="SFTP and SMB">SFTP og SMB</h3>
+        <p data-en="Servers and NAS drives show up as ordinary folders, next to everything else.">Servere og NAS dukker opp som vanlige mapper, ved siden av alt annet.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✦</div>
+        <h3 data-en="Local AI">Lokal AI</h3>
+        <p data-en="Smart features that run on your own machine. No cloud.">Smarte funksjoner som kjører på din egen maskin. Ingen sky.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Desktop</dd></div>
+      <div class="spec"><dt data-en="Network">Nettverk</dt><dd>SFTP · SMB</dd></div>
+      <div class="spec"><dt>AI</dt><dd data-en="Local, on device">Lokal, på enheten</dd></div>
+      <div class="spec"><dt data-en="Also on">Også for</dt><dd>Android</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Find it again.">Finn det igjen.</h2>
+    <p data-en="Geyma is made by Vardir, an independent software studio in Halden, Norway.">Geyma er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://geyma.vardir.no" target="_blank" rel="noopener"><span data-en="Visit geyma.vardir.no">Besøk geyma.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../fattern/"><span data-en="Local-first · Invoicing">Lokal-først · Faktura</span><strong>Fattern</strong></a>
+      <a class="more-card" href="../varde/"><span data-en="Android · Developer tool">Android · Utviklerverktøy</span><strong>Varde</strong></a>
+      <a class="more-card" href="../spor/"><span>Android · Offline</span><strong>Spor</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

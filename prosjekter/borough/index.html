@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Borough — Build a town at your own pace. · Vardir" data-desc-en="A calm city builder for phone and desktop, made on my own game engine, Sindri. Lay down roads and houses, and watch the town grow.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borough — Bygg en by i ditt eget tempo. · Vardir</title>
+<meta name="description" content="Et rolig byggespill for mobil og PC, laget på min egen spillmotor, Sindri. Legg ut veier og hus, og se byen vokse frem.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/borough/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/borough/">
+<meta property="og:title" content="Borough — Bygg en by i ditt eget tempo.">
+<meta property="og:description" content="Et rolig byggespill for mobil og PC, laget på min egen spillmotor, Sindri. Legg ut veier og hus, og se byen vokse frem.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#F2F1EC; --fg:#15181D; --muted:#55605A; --surface:#FFFFFF; --line:rgba(21,24,29,0.12);
+  --accent:#4E8A45; --accent-ink:#FFFFFF; --hero-bg:#8DBB78; --hero-fg:#15181D; --hero-muted:#24331F;
+  --band-bg:#D9805F; --band-fg:#FFF8EE;
+  --font-display:'Hanken Grotesk',sans-serif; --font-body:'Hanken Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:22px; --radius-sm:14px; --shot-radius:20px;
+  --shot-shadow:0 8px 0 rgba(21,24,29,0.25), 0 40px 70px -30px rgba(21,24,29,0.6);
+}
+.hero-backdrop { background-image:linear-gradient(rgba(255,255,255,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.13) 1px,transparent 1px); background-size:40px 40px; }
+.bd-road { position:absolute; left:0; right:0; bottom:9%; height:46px; background:#6B6F76; }
+.bd-road::after { content:''; position:absolute; left:0; right:0; top:50%; height:3px; background:repeating-linear-gradient(90deg,#E8E3D2 0 22px,transparent 22px 44px); }
+.bd-b { position:absolute; border-radius:6px; box-shadow:0 6px 0 rgba(0,0,0,0.18); }
+.bd-tree { position:absolute; width:34px; height:34px; border-radius:50%; background:#4E8A45; box-shadow:0 4px 0 rgba(0,0,0,0.2); }
+.eyebrow { color:#24331F; }
+.btn { box-shadow:0 5px 0 rgba(21,24,29,0.28); }
+.btn:hover { transform:translateY(2px); box-shadow:0 3px 0 rgba(21,24,29,0.28); }
+.btn-alt { background:#F2F1EC; border:none; }
+.feat { box-shadow:0 5px 0 rgba(21,24,29,0.08); }
+.feat-mark { width:46px; height:46px; border-radius:12px; justify-content:center; background:#E8C26A; color:#15181D; font-size:20px; }
+.feat:nth-child(2) .feat-mark { background:#7FA7D8; }
+.feat:nth-child(3) .feat-mark { background:#D9805F; }
+.feat:nth-child(4) .feat-mark { background:#B58CD6; }
+.statement { background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px); background-size:40px 40px; }
+.final { background:#8DBB78; color:#15181D; --accent-ink:#15181D; }
+.final .btn-main { color:#fff; background:#4E8A45; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-borough layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://vardirhq.github.io/borough/" target="_blank" rel="noopener">Borough ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><span class="bd-road"></span>
+<span class="bd-b" style="left:-20px;top:16%;width:90px;height:120px;background:#D9805F"></span>
+<span class="bd-b" style="right:4%;bottom:calc(9% + 70px);width:110px;height:80px;background:#E8C26A"></span>
+<span class="bd-b" style="right:-30px;top:8%;width:120px;height:90px;background:#7FA7D8"></span>
+<span class="bd-tree" style="left:2%;bottom:calc(9% + 130px)"></span>
+<span class="bd-tree" style="left:44%;bottom:3%"></span>
+<span class="bd-tree" style="right:16%;top:6%"></span></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Game · City builder">Spill · Byggespill</div>
+      <h1 class="hero-name">Borough</h1>
+      <p class="hero-tagline" data-en="Build a town at your own pace.">Bygg en by i ditt eget tempo.</p>
+      <p class="hero-lead" data-en="A calm city builder for phone and desktop, made on my own game engine, Sindri. Lay down roads and houses, and watch the town grow.">Et rolig byggespill for mobil og PC, laget på min egen spillmotor, Sindri. Legg ut veier og hus, og se byen vokse frem.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://vardirhq.github.io/borough/" target="_blank" rel="noopener"><span data-en="Play in your browser">Spill i nettleseren</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="../sindri/"><span data-en="About the engine">Om motoren</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#8DBB78;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;position:relative;"><div style="height:18px;background:rgba(21,24,29,0.82);display:flex;align-items:center;gap:8px;padding:0 9px;flex-shrink:0;z-index:1;"><span style="font-size:8px;font-weight:700;color:#F2F1EC;">Borough</span><span style="font-size:6.5px;color:#9D9BF0;background:rgba(88,86,224,0.25);border-radius:999px;padding:1px 6px;">Småby</span><span style="margin-left:auto;font-size:6.5px;color:#C9CCD1;">☺ 84%</span><span style="font-size:6.5px;color:#C9CCD1;">⌂ 1 240</span></div><div style="flex:1;position:relative;background-image:linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px);background-size:12px 12px;"><span style="position:absolute;left:0;right:0;top:44%;height:9%;background:#6B6F76;"></span><span style="position:absolute;top:0;bottom:0;left:47%;width:6%;background:#6B6F76;"></span><span style="position:absolute;left:0;right:0;top:48%;height:1px;background:repeating-linear-gradient(90deg,#E8E3D2 0 5px,transparent 5px 10px);"></span><span style="position:absolute;left:8%;top:10%;width:14%;height:26%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:25%;top:12%;width:12%;height:22%;background:#E8C26A;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 0.8s infinite;"></span><span style="position:absolute;left:56%;top:8%;width:16%;height:30%;background:#7FA7D8;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:76%;top:14%;width:12%;height:20%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:10%;top:62%;width:12%;height:24%;background:#B58CD6;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:26%;top:60%;width:15%;height:30%;background:#E8C26A;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:57%;top:61%;width:11%;height:22%;background:#D9805F;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);animation:fadeCycle 6s ease-in-out 2.4s infinite;"></span><span style="position:absolute;left:72%;top:59%;width:18%;height:28%;background:#E9E6DD;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,0.18);"></span><span style="position:absolute;left:40%;top:18%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:90%;top:70%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:4%;top:40%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:40%;top:70%;width:4%;height:6.5%;border-radius:50%;background:#4E8A45;box-shadow:0 1px 0 rgba(0,0,0,0.2);"></span><span style="position:absolute;left:84%;top:40%;width:9%;height:13%;border:1.5px dashed #F2F1EC;border-radius:2px;animation:ghostPulse 3s ease-in-out infinite;"></span></div><div style="height:20px;background:rgba(21,24,29,0.82);display:flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;"><span style="width:12px;height:12px;border-radius:3px;background:#5856E0;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span><span style="width:12px;height:12px;border-radius:3px;background:#2F343D;"></span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Happiness 84%. 1,240 residents. And room for one more house.">Lykke 84 %. 1 240 innbyggere. Og plass til ett hus til.</p>
+    <small data-en="From the game&#x27;s own status bar">Fra spillets egen statuslinje</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="A city builder without the stress.">Et byggespill uten stress.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⌂</div>
+        <h3 data-en="A calm pace">Rolig tempo</h3>
+        <p data-en="A calm city builder: lay out streets, houses and trees, and watch the town fill with life.">Et rolig byggespill: legg ut gater, hus og trær, og se byen fylle seg med liv.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▣</div>
+        <h3 data-en="Phone and desktop">Mobil og PC</h3>
+        <p data-en="Made for fingers and a mouse alike, so you can keep building wherever you are.">Laget for både fingre og mus, så du kan bygge videre der du er.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▶</div>
+        <h3 data-en="Right in the browser">Rett i nettleseren</h3>
+        <p data-en="No download and no account. Open the link and start building.">Ingen nedlasting og ingen konto. Åpne lenken og begynn å bygge.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◆</div>
+        <h3 data-en="Made on Sindri">Laget på Sindri</h3>
+        <p data-en="Runs on Sindri, the game engine I wrote myself in Rust.">Kjører på Sindri, spillmotoren jeg har skrevet selv i Rust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Genre">Sjanger</dt><dd data-en="City builder">Byggespill</dd></div>
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd data-en="Browser · phone · desktop">Nettleser · mobil · PC</dd></div>
+      <div class="spec"><dt data-en="Engine">Motor</dt><dd>Sindri</dd></div>
+      <div class="spec"><dt data-en="Developer">Utvikler</dt><dd>Vardir, Halden</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="The town is waiting.">Byen venter.</h2>
+    <p data-en="Borough is made by Vardir, an independent software studio in Halden, Norway.">Borough er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://vardirhq.github.io/borough/" target="_blank" rel="noopener"><span data-en="Play in your browser">Spill i nettleseren</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../sindri/"><span data-en="Game engine · Rust">Spillmotor · Rust</span><strong>Sindri</strong></a>
+      <a class="more-card" href="../kyst/"><span data-en="Live map · Weather">Live-kart · Vær</span><strong>Kyst</strong></a>
+      <a class="more-card" href="../sky-linux/"><span data-en="Linux · Cloud storage">Linux · Skylagring</span><strong>Sky Linux</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

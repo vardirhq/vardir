@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Deploid — From web app to Play Store, in one command. · Vardir" data-desc-en="Packages Vite, Next and React apps as signed Android builds — icons, signing and the Play Store in one flow.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploid — Fra webapp til Play Store, i én kommando. · Vardir</title>
+<meta name="description" content="Pakker Vite-, Next- og React-apper til signerte Android-pakker — ikoner, signering og Play Store i én flyt.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/deploid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/deploid/">
+<meta property="og:title" content="Deploid — Fra webapp til Play Store, i én kommando.">
+<meta property="og:description" content="Pakker Vite-, Next- og React-apper til signerte Android-pakker — ikoner, signering og Play Store i én flyt.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0B0D12; --fg:#D9DEE5; --muted:#7D8693; --surface:#11141B; --line:#232838;
+  --accent:#65C27C; --accent-ink:#07140B; --accent-2:#6CA8FF; --hero-bg:#0B0D12; --hero-fg:#E8ECF1; --hero-muted:#8A929C;
+  --band-bg:#11141B; --band-fg:#65C27C;
+  --font-display:'JetBrains Mono',monospace; --font-body:'Space Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --display-tracking:-0.06em; --radius:10px; --radius-sm:8px; --shot-radius:10px;
+  --shot-shadow:0 0 0 1px #232838, 0 40px 90px -30px rgba(101,194,124,0.35);
+}
+.hero-backdrop { background:repeating-linear-gradient(0deg,rgba(255,255,255,0.025) 0 1px,transparent 1px 3px); }
+.hero-backdrop::after { content:''; position:absolute; right:-10%; top:10%; width:60%; height:80%; background:radial-gradient(closest-side,rgba(101,194,124,0.16),transparent); }
+.hero-name { font-size:clamp(52px,7.4vw,104px); white-space:nowrap; }
+.hero-name::before { content:'➜'; color:#65C27C; font-size:0.5em; vertical-align:0.25em; margin-right:0.25em; }
+.hero-name::after { content:''; display:inline-block; width:0.42em; height:0.78em; margin-left:0.1em; vertical-align:-0.06em; background:#65C27C; animation:blink 1.1s steps(1) infinite; }
+.eyebrow { color:#6CA8FF; }
+.feat { font-family:'Space Grotesk',sans-serif; }
+.feat-mark { color:#65C27C; }
+.statement p { font-family:'JetBrains Mono',monospace; }
+.statement p::before { content:'$ '; color:#6CA8FF; }
+.final h2 { font-size:clamp(54px,10vw,150px); }
+.final { background:#65C27C; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-deploid layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://deploid.vardir.no" target="_blank" rel="noopener">Deploid ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">CLI · Android</div>
+      <h1 class="hero-name">Deploid</h1>
+      <p class="hero-tagline" data-en="From web app to Play Store, in one command.">Fra webapp til Play Store, i én kommando.</p>
+      <p class="hero-lead" data-en="Packages Vite, Next and React apps as signed Android builds — icons, signing and the Play Store in one flow.">Pakker Vite-, Next- og React-apper til signerte Android-pakker — ikoner, signering og Play Store i én flyt.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://deploid.vardir.no" target="_blank" rel="noopener"><span data-en="Visit deploid.vardir.no">Besøk deploid.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="What it does">Hva den gjør</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0B0D12;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:17px;background:#14171F;border-bottom:1px solid #232838;display:flex;align-items:center;padding:0 9px;flex-shrink:0;"><span style="width:7px;height:7px;border-radius:50%;background:#E0605A;"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8B84A;margin-left:5px;"></span><span style="width:7px;height:7px;border-radius:50%;background:#56B86B;margin-left:5px;"></span><span style="margin:0 auto;font-size:7.5px;color:#5A6069;">chris@halden — deploid</span></div><div style="flex:1;padding:9px 11px;font-size:8px;line-height:1.7;color:#8A929C;"><div><span style="color:#65C27C;">➜</span> <span style="color:#6CA8FF;">my-app</span> deploid ship --patch</div><div style="color:#5A6069;">→ framework: vite · 1.2.0 → 1.2.1</div><div style="color:#5A6069;">→ building web · syncing capacitor</div><div style="color:#65C27C;">✓ signed release AAB · 4.2 MB</div><div style="color:#65C27C;">✓ published to Play Store</div><div style="margin-top:1px;"><span style="color:#9D9BF0;">➜</span> <span style="display:inline-block;width:5px;height:8px;background:#8A929C;animation:blink 1.1s steps(1) infinite;"></span></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p>deploid ship --patch</p>
+    <small data-en="✓ signed · ✓ published">✓ signert · ✓ publisert</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="All the tedious bits between “it works” and “it&#x27;s out”.">Alt det kjedelige mellom «det virker» og «det er ute».</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">➜</div>
+        <h3 data-en="Vite, Next and React">Vite, Next og React</h3>
+        <p data-en="Detects the framework and builds the web app before packaging it for Android.">Finner rammeverket selv og bygger webappen før den pakkes for Android.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◫</div>
+        <h3 data-en="Icons">Ikoner</h3>
+        <p data-en="Generates app icons in every size Android needs.">Lager app-ikonene i alle størrelsene Android krever.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✓</div>
+        <h3 data-en="Signing">Signering</h3>
+        <p data-en="Signed release builds, ready for the store.">Signerte release-pakker, klare for butikken.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">↑</div>
+        <h3>Play Store</h3>
+        <p data-en="Version bump, build and publish in one single flow.">Versjonsnummer, bygg og publisering i én og samme flyt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt>Type</dt><dd data-en="Command line">Kommandolinje</dd></div>
+      <div class="spec"><dt data-en="In">Inn</dt><dd>Vite · Next · React</dd></div>
+      <div class="spec"><dt data-en="Out">Ut</dt><dd data-en="Signed Android build">Signert Android-pakke</dd></div>
+      <div class="spec"><dt data-en="Target">Mål</dt><dd>Google Play</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ship it.</h2>
+    <p data-en="Deploid is made by Vardir, an independent software studio in Halden, Norway.">Deploid er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://deploid.vardir.no" target="_blank" rel="noopener"><span data-en="Visit deploid.vardir.no">Besøk deploid.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../skald/"><span data-en="Local-first · Notes">Lokal-først · Notater</span><strong>Skald</strong></a>
+      <a class="more-card" href="../vitni/"><span data-en="Desktop · Investigation">Desktop · Etterforskning</span><strong>Vitni</strong></a>
+      <a class="more-card" href="../nuvibe/"><span data-en="Desktop · Music">Desktop · Musikk</span><strong>Nuvibe</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

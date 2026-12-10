@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Fattern — Accounting and invoicing. No account, no cloud. · Vardir" data-desc-en="Free accounting and invoicing for people who work for themselves — and your data stays with you.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fattern — Regnskap og faktura. Uten konto, uten sky. · Vardir</title>
+<meta name="description" content="Gratis regnskap og faktura for deg som driver for deg selv — og dataene blir hos deg.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/fattern/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/fattern/">
+<meta property="og:title" content="Fattern — Regnskap og faktura. Uten konto, uten sky.">
+<meta property="og:description" content="Gratis regnskap og faktura for deg som driver for deg selv — og dataene blir hos deg.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#f0f8f5; --fg:#0d3e51; --muted:#4f7d84; --surface:#FFFFFF; --line:#d6ebe2;
+  --accent:#2f8981; --accent-ink:#FFFFFF; --hero-bg:#f0f8f5; --hero-fg:#0d3e51; --hero-muted:#1b5c64;
+  --band-bg:#0d3e51; --band-fg:#e1f1eb;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'DM Mono',monospace;
+  --display-weight:800; --radius:14px; --radius-sm:8px; --shot-radius:14px;
+  --shot-shadow:0 40px 80px -34px rgba(13,62,81,0.55);
+}
+.hero-backdrop::before { content:''; position:absolute; right:-140px; top:-120px; width:620px; height:620px; border-radius:50%; background:radial-gradient(closest-side,rgba(103,185,153,0.35),transparent); }
+.hero-name { color:#0d3e51; }
+.hero-name::after { content:''; display:inline-block; width:0.38em; height:0.38em; margin-left:0.08em; border-radius:0.1em; background:linear-gradient(135deg,#2f8981,#67b999); }
+.feat-mark { font-family:'DM Mono',monospace; font-size:15px; width:40px; height:40px; justify-content:center; border-radius:8px; background:#e1f1eb; }
+.statement p { font-family:'DM Mono',monospace; font-weight:500; letter-spacing:-0.04em; }
+.spec { border-bottom-style:dashed; }
+.spec dd { font-family:'DM Mono',monospace; font-weight:500; color:#2f8981; }
+.final { background:linear-gradient(135deg,#2f8981,#67b999); }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-fattern layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/fattern" target="_blank" rel="noopener">Fattern ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Local-first · Invoicing">Lokal-først · Faktura</div>
+      <h1 class="hero-name">Fattern</h1>
+      <p class="hero-tagline" data-en="Accounting and invoicing. No account, no cloud.">Regnskap og faktura. Uten konto, uten sky.</p>
+      <p class="hero-lead" data-en="Free accounting and invoicing for people who work for themselves — and your data stays with you.">Gratis regnskap og faktura for deg som driver for deg selv — og dataene blir hos deg.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/fattern" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#f0f8f5;display:flex;font-family:'Inter',sans-serif;"><div style="width:26%;background:#0d3e51;padding:9px 8px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;gap:5px;margin-bottom:2px;"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,#2f8981,#67b999);"></span><span style="font-size:8.5px;font-weight:700;color:#fff;">Fattern</span></div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Oversikt</div><div style="font-size:7px;color:#fff;background:rgba(103,185,153,0.25);border-radius:3px;padding:2px 4px;">Faktura</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Kunder</div><div style="font-size:7px;color:#a4d5c2;padding:1px 4px;">Utgifter</div></div><div style="flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:10px;font-weight:700;color:#0d3e51;">Faktura #014</span><span style="font-size:6.5px;font-weight:600;color:#2f8981;background:#e1f1eb;border-radius:999px;padding:2px 7px;animation:badgePulse 3s ease-in-out infinite;">Sendt</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Design</span><span>8 000</span></div><div style="display:flex;justify-content:space-between;font-size:8px;color:#1b5c64;border-bottom:1px solid #d6ebe2;padding-bottom:5px;font-family:'DM Mono',monospace;"><span style="font-family:'Inter',sans-serif;">Utvikling</span><span>24 000</span></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:8px;color:#59a19a;">Sum eks. mva</span><span style="font-size:11px;font-weight:500;color:#2f8981;font-family:'DM Mono',monospace;">kr 32 000</span></div><div style="margin-top:auto;align-self:flex-end;font-size:7.5px;font-weight:600;color:#fff;background:#2f8981;border-radius:5px;padding:4px 11px;">Send</div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="NOK 32,000 invoiced. 0 accounts created.">kr 32 000 fakturert. 0 kontoer opprettet.</p>
+    <small data-en="Invoice #014 · Sent">Faktura #014 · Sendt</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Bookkeeping that doesn&#x27;t need a subscription.">Bokføring som ikke krever et abonnement.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">kr</div>
+        <h3 data-en="Invoices">Faktura</h3>
+        <p data-en="Create invoices with line items, totals and VAT, and send them straight from the app.">Lag fakturaer med linjer, sum og mva, og send dem rett fra appen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">§</div>
+        <h3 data-en="Accounting">Regnskap</h3>
+        <p data-en="Keep track of customers and expenses in one place.">Hold oversikt over kunder og utgifter på ett sted.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⌂</div>
+        <h3 data-en="Local-first">Lokal-først</h3>
+        <p data-en="Everything lives on your machine. No account to create, no cloud to trust.">Alt ligger på din maskin. Ingen konto å opprette, ingen sky å stole på.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">0</div>
+        <h3 data-en="Free">Gratis</h3>
+        <p data-en="Costs nothing. Not now, and not later.">Koster ingenting. Ikke nå, og ikke senere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Price">Pris</dt><dd data-en="Free">Gratis</dd></div>
+      <div class="spec"><dt data-en="Account">Konto</dt><dd data-en="None">Ingen</dd></div>
+      <div class="spec"><dt>Data</dt><dd data-en="Local, with you">Lokalt hos deg</dd></div>
+      <div class="spec"><dt data-en="Source">Kildekode</dt><dd>GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Send the invoice.">Send fakturaen.</h2>
+    <p data-en="Fattern is made by Vardir, an independent software studio in Halden, Norway.">Fattern er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/fattern" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../varde/"><span data-en="Android · Developer tool">Android · Utviklerverktøy</span><strong>Varde</strong></a>
+      <a class="more-card" href="../spor/"><span>Android · Offline</span><strong>Spor</strong></a>
+      <a class="more-card" href="../fallback-manual/"><span>Android · Offline</span><strong>Fallback Manual</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

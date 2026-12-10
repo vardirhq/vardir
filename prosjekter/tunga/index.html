@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Tunga — Find every hard-coded string. Translate the rest. · Vardir" data-desc-en="Finds hard-coded UI strings and automates i18n migration with safe, readable code changes.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunga — Finn hver hardkodede streng. Oversett resten. · Vardir</title>
+<meta name="description" content="Finner hardkodede UI-strenger og automatiserer i18n-migrering med trygge, lesbare kodeendringer.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/tunga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/tunga/">
+<meta property="og:title" content="Tunga — Finn hver hardkodede streng. Oversett resten.">
+<meta property="og:description" content="Finner hardkodede UI-strenger og automatiserer i18n-migrering med trygge, lesbare kodeendringer.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0E1016; --fg:#DDE1E8; --muted:#7E8696; --surface:#151821; --line:#232838;
+  --accent:#9D9BF0; --accent-ink:#0E1016; --accent-2:#65C27C; --hero-bg:#0E1016; --hero-fg:#EEF0F4; --hero-muted:#8A929C;
+  --band-bg:#151821; --band-fg:#DDE1E8;
+  --font-display:'Space Grotesk',sans-serif; --font-body:'Space Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:700; --radius:10px; --radius-sm:8px; --shot-radius:10px;
+  --shot-shadow:0 0 0 1px #232838, 0 40px 90px -30px rgba(157,155,240,0.35);
+}
+.codebg { position:absolute; right:4%; bottom:4%; text-align:right; font-family:'JetBrains Mono',monospace; font-size:14px; line-height:2; color:#1B1F2A; white-space:pre; }
+.hero-name { font-family:'JetBrains Mono',monospace; letter-spacing:-0.06em; }
+.hero-tagline { font-family:'Space Grotesk',sans-serif; }
+.feat-mark { font-weight:700; font-size:16px; }
+.feat:nth-child(1) { border-left:3px solid #9D9BF0; }
+.feat:nth-child(2) { border-left:3px solid #65C27C; }
+.feat:nth-child(2) .feat-mark { color:#65C27C; }
+.feat:nth-child(3) { border-left:3px solid #65C27C; }
+.feat:nth-child(3) .feat-mark { color:#65C27C; }
+.feat:nth-child(4) { border-left:3px solid #E8B84A; }
+.feat:nth-child(4) .feat-mark { color:#E8B84A; }
+.statement p { font-family:'JetBrains Mono',monospace; font-weight:500; white-space:pre-wrap; font-size:clamp(20px,3.6vw,46px); line-height:1.6; letter-spacing:-0.03em; }
+.statement p { background:linear-gradient(180deg,rgba(224,96,90,0.14) 0 50%,rgba(101,194,124,0.14) 50% 100%); padding:6px 18px; border-radius:8px; display:inline-block; }
+.final h2 { font-family:'JetBrains Mono',monospace; font-size:clamp(40px,9vw,128px); }
+.final h2::before { content:'➜ '; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-tunga layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/tunga" target="_blank" rel="noopener">Tunga ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><div class="codebg" aria-hidden="true">&lt;h1&gt;Welcome back&lt;/h1&gt;
+&lt;input placeholder="Search" /&gt;
+&lt;button title="Close"&gt;×&lt;/button&gt;
+&lt;p&gt;No results found&lt;/p&gt;
+&lt;span&gt;Loading…&lt;/span&gt;
+&lt;label&gt;Email&lt;/label&gt;</div></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Developer tool · i18n">Utviklerverktøy · i18n</div>
+      <h1 class="hero-name">Tunga</h1>
+      <p class="hero-tagline" data-en="Find every hard-coded string. Translate the rest.">Finn hver hardkodede streng. Oversett resten.</p>
+      <p class="hero-lead" data-en="Finds hard-coded UI strings and automates i18n migration with safe, readable code changes.">Finner hardkodede UI-strenger og automatiserer i18n-migrering med trygge, lesbare kodeendringer.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/tunga" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="How it works">Slik virker det</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0E1016;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:17px;background:#161922;border-bottom:1px solid #232838;display:flex;align-items:center;padding:0 9px;flex-shrink:0;"><span style="width:7px;height:7px;border-radius:50%;background:#E0605A;"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8B84A;margin-left:5px;"></span><span style="width:7px;height:7px;border-radius:50%;background:#56B86B;margin-left:5px;"></span><span style="margin:0 auto;font-size:7.5px;color:#5A6069;">tunga</span></div><div style="flex:1;padding:8px 10px;font-size:7.5px;line-height:1.65;color:#8A929C;"><div><span style="color:#65C27C;">➜</span> tunga scan</div><div style="color:#5A6069;">Found 3 candidate strings</div><div style="color:#6F7681;">Header.tsx:12 <span style="color:#9D9BF0;">JSX</span> &quot;Save&quot;</div><div style="color:#6F7681;">Search.tsx:8 <span style="color:#9D9BF0;">attr</span> &quot;Search&quot;</div><div style="margin-top:3px;color:#D77468;background:rgba(224,96,90,0.10);border-radius:3px;padding:1px 6px;animation:fadeCycle 6s ease-in-out infinite;">- &lt;button&gt;Save&lt;/button&gt;</div><div style="color:#65C27C;background:rgba(101,194,124,0.10);border-radius:3px;padding:1px 6px;animation:fadeCycle 6s ease-in-out 0.5s infinite;">+ {t(&quot;ui.header.save&quot;)}</div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p>- &lt;button&gt;Save&lt;/button&gt;
++ {t(&quot;ui.header.save&quot;)}</p>
+    <small>Header.tsx:12</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Internationalisation without a week of find-and-replace.">Internasjonalisering uten en uke med søk-og-erstatt.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⌕</div>
+        <h3 data-en="Scan">Skann</h3>
+        <p data-en="Finds text in JSX and in attributes like placeholder and title.">Finner tekst i JSX og i attributter som placeholder og title.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">+</div>
+        <h3 data-en="Migrate">Migrer</h3>
+        <p data-en="Swaps the strings for translation keys automatically.">Bytter strengene ut med oversettelsesnøkler automatisk.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✓</div>
+        <h3 data-en="Safe changes">Trygge endringer</h3>
+        <p data-en="Changes that don&#x27;t break your code.">Endringer som ikke ødelegger koden din.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">≡</div>
+        <h3 data-en="Readable diffs">Lesbare diffs</h3>
+        <p data-en="The result is code you&#x27;re happy to read and review.">Resultatet er kode du gjerne vil lese og gjennomgå.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt>Type</dt><dd data-en="Developer tool">Utviklerverktøy</dd></div>
+      <div class="spec"><dt data-en="Does">Gjør</dt><dd data-en="i18n migration">i18n-migrering</dd></div>
+      <div class="spec"><dt data-en="Finds">Finner</dt><dd data-en="JSX text · attributes">JSX-tekst · attributter</dd></div>
+      <div class="spec"><dt data-en="Source">Kildekode</dt><dd>GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>tunga scan</h2>
+    <p data-en="Tunga is made by Vardir, an independent software studio in Halden, Norway.">Tunga er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/tunga" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../friskr/"><span>Android · Web</span><strong>friskr</strong></a>
+      <a class="more-card" href="../borough/"><span data-en="Game · City builder">Spill · Byggespill</span><strong>Borough</strong></a>
+      <a class="more-card" href="../sindri/"><span data-en="Game engine · Rust">Spillmotor · Rust</span><strong>Sindri</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>
