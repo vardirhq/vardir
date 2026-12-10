@@ -306,7 +306,7 @@ PROJECTS = [
         css="""
 body { image-rendering:pixelated; }
 .hero { background:linear-gradient(180deg,#1B1A4A 0%,#3A2E6E 45%,#9A5A7E 78%,#E39A6E 100%); }
-.hero-name { font-size:clamp(38px,5.4vw,76px); line-height:1; text-shadow:5px 5px 0 #0E0B22; }
+.hero-name { font-size:clamp(32px,5vw,68px); line-height:1; text-shadow:5px 5px 0 #0E0B22; }
 .feat h3, .spec dd { font-family:'Space Mono',monospace; font-weight:700; }
 .hero-tagline { font-family:'Space Mono',monospace; }
 .shot { border:4px solid #0E0B22; }
@@ -642,6 +642,7 @@ body { image-rendering:pixelated; }
 .statement { background:linear-gradient(180deg,#0B0D12,#1a1550); }
 .statement p { color:#FFE8B0; }
 .final { background:linear-gradient(180deg,#3a2a6e,#c06a5a); color:#FFF5EA; --accent-ink:#FFF5EA; }
+.final h2 { font-size:clamp(48px,11vw,160px); }
 .final .btn-main { color:#1a1550; background:#FFE8B0; }
 """,
         backdrop='<span class="bl-stars"></span><span class="bl-sun"></span><svg class="bl-mtn" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 40 L0 20 L22 6 L44 22 L66 4 L92 24 L120 10 L120 40 Z" fill="#241a3e"/><path d="M0 40 L0 30 L30 16 L58 30 L84 14 L120 28 L120 40 Z" fill="#160f2a"/></svg>',
@@ -853,7 +854,7 @@ body { image-rendering:pixelated; }
         features_title=("Alt du trenger for å tegne — og lære å tegne.", "Everything you need to draw — and to learn to draw."),
         features=[
             ("▦", ("Lag", "Layers"), ("Bygg opp figurer i lag, med egne paletter.", "Build up sprites in layers, with your own palettes.")),
-            ("▭▭", ("Animasjonstidslinje", "Animation timeline"), ("Ramme for ramme, med timing per ramme og forhåndsvisning.", "Frame by frame, with per-frame timing and preview.")),
+            ("▭▭", ("Animasjons\u00adtidslinje", "Animation timeline"), ("Ramme for ramme, med timing per ramme og forhåndsvisning.", "Frame by frame, with per-frame timing and preview.")),
             ("✎", ("Innebygde leksjoner", "Built-in lessons"), ("Lær pikselkunst inne i verktøyet du tegner i.", "Learn pixel art inside the tool you draw in.")),
             ("✦", ("AI-komponerte rammer", "AI-composed frames"), ("Få forslag til neste rammer i animasjonen.", "Get suggestions for the next frames of your animation.")),
         ],
@@ -884,6 +885,7 @@ body { image-rendering:pixelated; }
 .final { background:#6dbcdb; color:#1a1a1a; --accent-ink:#1a1a1a; }
 .final h2 { font-size:clamp(36px,7vw,96px); line-height:1.05; }
 .final .btn-main { color:#f0c050; background:#1a1a1a; }
+.final .btn-alt { color:var(--fg); }
 .palette { position:absolute; right:3%; bottom:6%; display:grid; grid-template-columns:repeat(4,22px); gap:6px; opacity:0.7; }
 .palette span { width:22px; height:22px; }
 """,
