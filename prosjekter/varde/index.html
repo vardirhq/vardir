@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Varde — Mission control for agent-driven development, in your pocket. · Vardir" data-desc-en="For developers who work with AI agents: pull requests, CI, missions and handovers, straight from GitHub.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varde — Kommandosentralen for agent-utvikling, i lomma. · Vardir</title>
+<meta name="description" content="For utviklere som jobber med AI-agenter: pull requests, CI, oppdrag og overleveringer rett fra GitHub.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/varde/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/varde/">
+<meta property="og:title" content="Varde — Kommandosentralen for agent-utvikling, i lomma.">
+<meta property="og:description" content="For utviklere som jobber med AI-agenter: pull requests, CI, oppdrag og overleveringer rett fra GitHub.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#12151B; --fg:#E6E8EC; --muted:#8A92A0; --surface:#1C2029; --line:#262B36;
+  --accent:#5856E0; --accent-ink:#FFFFFF; --hero-bg:#171A24; --hero-fg:#F2F3F6; --hero-muted:#A3A9B6;
+  --band-bg:#1C2029; --band-fg:#E6E8EC;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:18px; --radius-sm:12px;
+}
+.hero { background:linear-gradient(135deg,#20232B,#2C2547); }
+.hero-backdrop::before { content:''; position:absolute; left:55%; top:20%; width:700px; height:700px; border-radius:50%; background:radial-gradient(closest-side,rgba(88,86,224,0.4),transparent); filter:blur(10px); }
+.dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+.feat-mark .dot { width:14px; height:14px; box-shadow:0 0 0 6px color-mix(in srgb,currentColor 0%,rgba(255,255,255,0.05)); }
+.feat:first-child .feat-mark .dot { animation:badgePulse 2.4s ease-in-out infinite; }
+.statement { border-top:1px solid #262B36; border-bottom:1px solid #262B36; }
+.statement p { color:#fff; }
+.statement p::first-line { color:#9D9BF0; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-varde layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/varde" target="_blank" rel="noopener">Varde ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Android · Developer tool">Android · Utviklerverktøy</div>
+      <h1 class="hero-name">Varde</h1>
+      <p class="hero-tagline" data-en="Mission control for agent-driven development, in your pocket.">Kommandosentralen for agent-utvikling, i lomma.</p>
+      <p class="hero-lead" data-en="For developers who work with AI agents: pull requests, CI, missions and handovers, straight from GitHub.">For utviklere som jobber med AI-agenter: pull requests, CI, oppdrag og overleveringer rett fra GitHub.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/varde" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#20232B,#2C2547);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:130px;height:90%;background:#12151B;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(88,86,224,0.45);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#E6E8EC;">9:41</span><span style="font-size:6.5px;color:#E6E8EC;">▮▮▮ ⌁</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:2px 10px 6px;"><span style="font-size:11px;font-weight:700;color:#E6E8EC;letter-spacing:-0.02em;">Inbox</span><span style="font-size:6px;color:#9D9BF0;">Why this order?</span></div><div style="flex:1;padding:0 8px;display:flex;flex-direction:column;gap:4px;"><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;animation:badgePulse 2.4s ease-in-out infinite;"><span style="width:5px;height:5px;border-radius:50%;background:#E0605A;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Checks failing · #26</div><div style="font-size:5.8px;color:#7E8696;">Your pull request</div></div></div><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;"><span style="width:5px;height:5px;border-radius:50%;background:#E8B84A;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Review requested · #31</div><div style="font-size:5.8px;color:#7E8696;">Assigned to you</div></div></div><div style="background:#1C2029;border-radius:6px;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;"><span style="width:5px;height:5px;border-radius:50%;background:#65C27C;margin-top:2px;flex-shrink:0;"></span><div><div style="font-size:7px;color:#E6E8EC;">Delegation done · #12</div><div style="font-size:5.8px;color:#7E8696;">Agent opened a PR</div></div></div></div><div style="display:flex;justify-content:space-around;align-items:center;padding:6px 0;border-top:1px solid #20242E;"><span style="width:9px;height:9px;border-radius:2px;background:#5856E0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span><span style="width:9px;height:9px;border-radius:2px;background:#2F343D;"></span></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="The agents work. You see what needs you.">Agentene jobber. Du ser hva som trenger deg.</p>
+    <small>Checks failing · Review requested · Delegation done</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Everything your agents do, sorted by what&#x27;s urgent.">Alt agentene dine gjør, sortert etter hva som haster.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="dot" style="background:#E0605A"></span></div>
+        <h3 data-en="Failing CI">CI som feiler</h3>
+        <p data-en="See right away when checks fail on a pull request.">Se med en gang når sjekker feiler på en pull request.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="dot" style="background:#E8B84A"></span></div>
+        <h3>Pull requests</h3>
+        <p data-en="Reviews waiting for you, at the top of the inbox.">Gjennomganger som venter på deg, øverst i innboksen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="dot" style="background:#65C27C"></span></div>
+        <h3 data-en="Missions and handovers">Oppdrag og overleveringer</h3>
+        <p data-en="Follow work you&#x27;ve delegated, until the agent opens a PR.">Følg arbeid du har delegert, til agenten åpner en PR.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><span class="dot" style="background:#5856E0"></span></div>
+        <h3 data-en="Straight from GitHub">Rett fra GitHub</h3>
+        <p data-en="No new service to set up — Varde talks to GitHub.">Ingen ny tjeneste å sette opp — Varde snakker med GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Android</dd></div>
+      <div class="spec"><dt data-en="Source">Kilde</dt><dd>GitHub</dd></div>
+      <div class="spec"><dt>For</dt><dd data-en="Developers with AI agents">Utviklere med AI-agenter</dd></div>
+      <div class="spec"><dt data-en="Code">Kildekode</dt><dd>GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Stay on top of it.">Hold oversikten.</h2>
+    <p data-en="Varde is made by Vardir, an independent software studio in Halden, Norway.">Varde er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/varde" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../spor/"><span>Android · Offline</span><strong>Spor</strong></a>
+      <a class="more-card" href="../fallback-manual/"><span>Android · Offline</span><strong>Fallback Manual</strong></a>
+      <a class="more-card" href="../geyma-mobile/"><span data-en="Android · File manager">Android · Filbehandler</span><strong>Geyma Mobile</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

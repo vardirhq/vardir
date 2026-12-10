@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="friskr — Eat it before it expires. · Vardir" data-desc-en="A shared household app for food storage and expiry dates, with barcode and date scanning. Norwegian first.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>friskr — Spis maten før den går ut. · Vardir</title>
+<meta name="description" content="Delt husholdnings-app for matlager og utløpsdatoer, med strekkode- og datoskanning. Norsk først.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/friskr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/friskr/">
+<meta property="og:title" content="friskr — Spis maten før den går ut.">
+<meta property="og:description" content="Delt husholdnings-app for matlager og utløpsdatoer, med strekkode- og datoskanning. Norsk først.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#F6FBF8; --fg:#16241B; --muted:#56665C; --surface:#FFFFFF; --line:#DCEBE1;
+  --accent:#15a05a; --accent-ink:#FFFFFF; --hero-bg:#E7F4EC; --hero-fg:#16241B; --hero-muted:#3A463E;
+  --band-bg:#15a05a; --band-fg:#FFFFFF;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:900; --display-tracking:-0.05em; --radius:24px; --radius-sm:999px; --shot-radius:22px;
+  --shot-shadow:0 40px 80px -30px rgba(21,160,90,0.45);
+}
+.hero { background:linear-gradient(135deg,#E7F4EC,#CFE7D7); }
+.hero-backdrop::before { content:''; position:absolute; right:-120px; top:-80px; width:520px; height:520px; border-radius:50%; background:#fff; opacity:0.45; }
+.hero-name { color:#15a05a; }
+.pill { font-family:'Inter',sans-serif; font-size:12px; font-weight:700; border-radius:999px; padding:4px 11px; }
+.pill.ok { color:#15a05a; background:#E3F4EA; }
+.pill.warn { color:#C2722C; background:#FBEFDF; }
+.pill.no { color:#D35D50; background:#FBE7E5; }
+.feat { border:none; box-shadow:0 14px 34px -22px rgba(21,80,50,0.35); }
+.feat:nth-child(2) .pill { animation:badgePulse 2.4s ease-in-out infinite; }
+.statement p { font-weight:800; }
+.final { background:linear-gradient(135deg,#E7F4EC,#CFE7D7); color:#16241B; --accent-ink:#16241B; }
+.final .btn-main { color:#fff; background:#15a05a; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-friskr layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/friskr" target="_blank" rel="noopener">friskr ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Android · Web</div>
+      <h1 class="hero-name">friskr</h1>
+      <p class="hero-tagline" data-en="Eat it before it expires.">Spis maten før den går ut.</p>
+      <p class="hero-lead" data-en="A shared household app for food storage and expiry dates, with barcode and date scanning. Norwegian first.">Delt husholdnings-app for matlager og utløpsdatoer, med strekkode- og datoskanning. Norsk først.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/friskr" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#E7F4EC,#CFE7D7);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:128px;height:90%;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(21,160,90,0.4);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#16241B;">9:41</span><span style="font-size:6.5px;color:#16241B;">▮▮▮ ⌁</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:2px 10px 6px;"><span style="font-size:11px;font-weight:700;color:#15a05a;letter-spacing:-0.02em;">friskr</span><span style="width:14px;height:14px;border-radius:999px;background:#E3F4EA;"></span></div><div style="display:flex;gap:3px;padding:0 9px 7px;"><span style="font-size:7px;font-weight:600;color:#fff;background:#15a05a;border-radius:999px;padding:2px 7px;">Kjøl</span><span style="font-size:7px;color:#3A463E;background:#F0F3F1;border-radius:999px;padding:2px 7px;">Frys</span><span style="font-size:7px;color:#3A463E;background:#F0F3F1;border-radius:999px;padding:2px 7px;">Skap</span></div><div style="flex:1;padding:0 9px;display:flex;flex-direction:column;gap:5px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Melk</span><span style="font-size:6.5px;font-weight:600;color:#15a05a;background:#E3F4EA;border-radius:999px;padding:1px 6px;">5 d</span></div><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Kylling</span><span style="font-size:6.5px;font-weight:600;color:#C2722C;background:#FBEFDF;border-radius:999px;padding:1px 6px;animation:badgePulse 2.4s ease-in-out infinite;">I dag</span></div><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:8px;color:#16241B;">Ost</span><span style="font-size:6.5px;font-weight:600;color:#D35D50;background:#FBE7E5;border-radius:999px;padding:1px 6px;">-2 d</span></div></div><div style="display:flex;justify-content:space-around;align-items:center;padding:6px 0;border-top:1px solid #EEF2F0;"><span style="width:9px;height:9px;border-radius:2px;background:#15a05a;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span><span style="width:9px;height:9px;border-radius:2px;background:#CBD5D0;"></span></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Milk: 5 days. Chicken: today. The cheese … yes, that should have been eaten.">Melk: 5 dager. Kylling: i dag. Osten … ja, den skulle vært spist.</p>
+    <small data-en="Fridge · Freezer · Pantry">Kjøl · Frys · Skap</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="The whole household, the same fridge.">Hele husstanden, samme kjøleskap.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><b class="pill ok">5 d</b></div>
+        <h3 data-en="Expiry dates">Utløpsdatoer</h3>
+        <p data-en="See what needs eating first, sorted by date.">Se hva som må spises først, sortert etter dato.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><b class="pill warn">Skann</b></div>
+        <h3 data-en="Barcode and date">Strekkode og dato</h3>
+        <p data-en="Scan the barcode and the date on the pack instead of typing.">Skann strekkoden og datoen på pakken i stedet for å taste.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><b class="pill ok">Delt</b></div>
+        <h3 data-en="For the whole household">For hele husstanden</h3>
+        <p data-en="Everyone sees the same stock, so nobody buys a third carton of milk.">Alle ser det samme lageret, så ingen kjøper melk nummer tre.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"><b class="pill no">NO</b></div>
+        <h3 data-en="Norwegian first">Norsk først</h3>
+        <p data-en="Made for Norwegian groceries and Norwegian kitchens.">Laget for norske varer og norske kjøkken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Android · Web</dd></div>
+      <div class="spec"><dt data-en="Scanning">Skanning</dt><dd data-en="Barcode · date">Strekkode · dato</dd></div>
+      <div class="spec"><dt data-en="Storage">Lager</dt><dd data-en="Fridge · freezer · pantry">Kjøl · frys · skap</dd></div>
+      <div class="spec"><dt data-en="Language">Språk</dt><dd data-en="Norwegian first">Norsk først</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Less food waste.">Mindre matsvinn.</h2>
+    <p data-en="friskr is made by Vardir, an independent software studio in Halden, Norway.">friskr er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/friskr" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../borough/"><span data-en="Game · City builder">Spill · Byggespill</span><strong>Borough</strong></a>
+      <a class="more-card" href="../sindri/"><span data-en="Game engine · Rust">Spillmotor · Rust</span><strong>Sindri</strong></a>
+      <a class="more-card" href="../kyst/"><span data-en="Live map · Weather">Live-kart · Vær</span><strong>Kyst</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

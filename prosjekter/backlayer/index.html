@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Backlayer — Your desktop, in motion. · Vardir" data-desc-en="Animated wallpapers for Hyprland: a daemon, a scene composer and its own .backlayer format — image, shader and particle scenes.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backlayer — Skrivebordet ditt, i bevegelse. · Vardir</title>
+<meta name="description" content="Animerte bakgrunner for Hyprland: en daemon, en scenekomponist og eget .backlayer-format — bilde, shader og partikkelscener.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/backlayer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/backlayer/">
+<meta property="og:title" content="Backlayer — Skrivebordet ditt, i bevegelse.">
+<meta property="og:description" content="Animerte bakgrunner for Hyprland: en daemon, en scenekomponist og eget .backlayer-format — bilde, shader og partikkelscener.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0B0D12; --fg:#ECE8F6; --muted:#9A95B0; --surface:#13121F; --line:#262338;
+  --accent:#F0A860; --accent-ink:#1a1550; --accent-2:#B0AEF5; --hero-bg:#1a1550; --hero-fg:#FFF5EA; --hero-muted:#E5CFE0;
+  --band-bg:#0B0D12; --band-fg:#ECE8F6;
+  --font-display:'Space Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --radius:16px; --radius-sm:10px; --shot-radius:12px;
+  --shot-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 60px 120px -40px rgba(0,0,0,0.8);
+}
+.hero { background:linear-gradient(180deg,#1a1550 0%,#3a2a6e 40%,#8a4a7a 72%,#c06a5a 100%); }
+.bl-sun { position:absolute; left:80%; top:14%; width:150px; height:150px; margin-left:-75px; border-radius:50%; background:radial-gradient(circle,#FFE8B0,#F0A860); box-shadow:0 0 120px 40px rgba(240,168,96,0.45); animation:floatY 8s ease-in-out infinite; }
+.bl-stars { position:absolute; left:8%; top:10%; width:3px; height:3px; border-radius:50%; background:#fff; box-shadow:120px 40px rgba(255,255,255,0.7),300px 10px #fff,520px 70px rgba(255,255,255,0.6),760px 20px #fff,940px 90px rgba(255,255,255,0.7),1100px 30px #fff,200px 140px rgba(255,255,255,0.5),860px 160px rgba(255,255,255,0.5); animation:twinkle 3s ease-in-out infinite; }
+.bl-mtn { position:absolute; left:0; right:0; bottom:0; width:100%; height:45%; }
+.hero-name { text-shadow:0 10px 50px rgba(26,21,80,0.6); }
+.hero-shot { margin-top:10px; }
+.feat-mark { color:#B0AEF5; font-size:18px; }
+.statement { background:linear-gradient(180deg,#0B0D12,#1a1550); }
+.statement p { color:#FFE8B0; }
+.final { background:linear-gradient(180deg,#3a2a6e,#c06a5a); color:#FFF5EA; --accent-ink:#FFF5EA; }
+.final .btn-main { color:#1a1550; background:#FFE8B0; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-backlayer layout-stack">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://backlayer.vardir.no" target="_blank" rel="noopener">Backlayer ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><span class="bl-stars"></span><span class="bl-sun"></span><svg class="bl-mtn" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 40 L0 20 L22 6 L44 22 L66 4 L92 24 L120 10 L120 40 Z" fill="#241a3e"/><path d="M0 40 L0 30 L30 16 L58 30 L84 14 L120 28 L120 40 Z" fill="#160f2a"/></svg></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Linux · Wallpapers">Linux · Bakgrunner</div>
+      <h1 class="hero-name">Backlayer</h1>
+      <p class="hero-tagline" data-en="Your desktop, in motion.">Skrivebordet ditt, i bevegelse.</p>
+      <p class="hero-lead" data-en="Animated wallpapers for Hyprland: a daemon, a scene composer and its own .backlayer format — image, shader and particle scenes.">Animerte bakgrunner for Hyprland: en daemon, en scenekomponist og eget .backlayer-format — bilde, shader og partikkelscener.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://backlayer.vardir.no" target="_blank" rel="noopener"><span data-en="Visit backlayer.vardir.no">Besøk backlayer.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0B0D12;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;">
+          <div style="height:14px;background:#13161D;border-bottom:1px solid #20242E;display:flex;align-items:center;gap:7px;padding:0 7px;flex-shrink:0;"><span style="font-size:6.5px;color:#7E8696;">Scene</span><span style="font-size:6.5px;color:#7E8696;">Effekter</span><span style="font-size:6.5px;color:#7E8696;">Partikler</span><span style="margin-left:auto;font-size:6.5px;color:#5A6069;">aurora.backlayer</span></div>
+          <div style="flex:1;display:flex;min-height:0;">
+            <div style="width:23%;background:#11141A;border-right:1px solid #20242E;padding:6px;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:6px;letter-spacing:0.1em;text-transform:uppercase;color:#7E8696;">Lag</div>
+              <div style="font-size:7px;color:#B0AEF5;background:rgba(88,86,224,0.16);border-radius:2px;padding:2px 5px;">Himmel</div>
+              <div style="font-size:7px;color:#7E8696;padding:1px 5px;">Fjell</div>
+              <div style="font-size:7px;color:#7E8696;padding:1px 5px;">Partikler ✦</div>
+              <div style="font-size:7px;color:#7E8696;padding:1px 5px;">Tåke</div>
+            </div>
+            <div style="flex:1;position:relative;background:linear-gradient(180deg,#1a1550 0%,#3a2a6e 45%,#8a4a7a 75%,#c06a5a 100%);overflow:hidden;">
+              <div style="position:absolute;top:14%;right:22%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#FFE8B0,#F0A860);box-shadow:0 0 14px 4px rgba(240,168,96,0.5);animation:glowPulse 3.5s ease-in-out infinite;"></div>
+              <div style="position:absolute;left:0;right:0;top:22%;height:1px;background:rgba(255,255,255,0.14);"></div>
+              <div style="position:absolute;top:20%;left:18%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:14px 6px 0 0 rgba(255,255,255,0.7),34px -2px 0 0 rgba(255,255,255,0.5),52px 10px 0 0 rgba(255,255,255,0.8),70px 2px 0 0 rgba(255,255,255,0.6);animation:twinkle 2.8s ease-in-out infinite;"></div>
+              <svg viewBox="0 0 120 40" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:52%;"><path d="M0 40 L0 20 L22 6 L44 22 L66 4 L92 24 L120 10 L120 40 Z" fill="#241a3e"/><path d="M0 40 L0 30 L30 16 L58 30 L84 14 L120 28 L120 40 Z" fill="#160f2a"/></svg>
+            </div>
+            <div style="width:24%;background:#11141A;border-left:1px solid #20242E;padding:6px;display:flex;flex-direction:column;gap:5px;">
+              <div style="font-size:6px;letter-spacing:0.1em;text-transform:uppercase;color:#7E8696;">Emitter</div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-size:6.5px;color:#8A929C;">Rate</span><span style="font-size:6.5px;color:#B0AEF5;">120/s</span></div>
+              <div style="height:3px;background:#20242E;border-radius:2px;overflow:hidden;"><span style="display:block;width:64%;height:100%;background:#5856E0;"></span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-size:6.5px;color:#8A929C;">Levetid</span><span style="font-size:6.5px;color:#B0AEF5;">3.2s</span></div>
+              <div style="height:3px;background:#20242E;border-radius:2px;overflow:hidden;"><span style="display:block;width:40%;height:100%;background:#5856E0;"></span></div>
+              <div style="margin-top:auto;font-size:6px;color:#65C27C;">● 60 fps · GPU</div>
+            </div>
+          </div>
+        </div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Sky. Mountains. 120 particles a second. Behind all your windows.">Himmel. Fjell. 120 partikler i sekundet. Bak alle vinduene dine.</p>
+    <small>aurora.backlayer · 60 fps · GPU</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Three parts, one living wallpaper.">Tre deler, én levende bakgrunn.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◉</div>
+        <h3>Daemon</h3>
+        <p data-en="Runs in the background and draws the scene behind your windows in Hyprland.">Kjører i bakgrunnen og tegner scenen bak vinduene dine i Hyprland.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▤</div>
+        <h3 data-en="Scene composer">Scenekomponist</h3>
+        <p data-en="Build scenes layer by layer: sky, mountains, particles and fog.">Bygg scener lag for lag: himmel, fjell, partikler og tåke.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✦</div>
+        <h3 data-en="Image, shader, particles">Bilde, shader, partikler</h3>
+        <p data-en="Still images, GPU shaders and particle systems with their own emitters.">Stillbilder, GPU-shadere og partikkelsystemer med egne emittere.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">.b</div>
+        <h3>.backlayer</h3>
+        <p data-en="Its own file format, so a scene is one file you can share.">Et eget filformat, så en scene er én fil du kan dele.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Linux</dd></div>
+      <div class="spec"><dt data-en="Compositor">Kompositor</dt><dd>Hyprland</dd></div>
+      <div class="spec"><dt>Format</dt><dd>.backlayer</dd></div>
+      <div class="spec"><dt>Rendering</dt><dd>GPU</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Bring your desktop to life.">Gi skrivebordet liv.</h2>
+    <p data-en="Backlayer is made by Vardir, an independent software studio in Halden, Norway.">Backlayer er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://backlayer.vardir.no" target="_blank" rel="noopener"><span data-en="Visit backlayer.vardir.no">Besøk backlayer.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../deploid/"><span>CLI · Android</span><strong>Deploid</strong></a>
+      <a class="more-card" href="../skald/"><span data-en="Local-first · Notes">Lokal-først · Notater</span><strong>Skald</strong></a>
+      <a class="more-card" href="../vitni/"><span data-en="Desktop · Investigation">Desktop · Etterforskning</span><strong>Vitni</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Kyst — The Norwegian coast, right now. · Vardir" data-desc-en="Wind, rain, snow, daylight and northern lights from live forecasts, over the real terrain. Scroll through the next 48 hours.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyst — Norskekysten, akkurat nå. · Vardir</title>
+<meta name="description" content="Vind, regn, snø, dagslys og nordlys fra ferske prognoser, over ekte terreng. Bla gjennom de neste 48 timene.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/kyst/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/kyst/">
+<meta property="og:title" content="Kyst — Norskekysten, akkurat nå.">
+<meta property="og:description" content="Vind, regn, snø, dagslys og nordlys fra ferske prognoser, over ekte terreng. Bla gjennom de neste 48 timene.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0B111C; --fg:#E6EEF6; --muted:#8C9BB0; --surface:#111A28; --line:#1D2A3D;
+  --accent:#5BE3A8; --accent-ink:#06140E; --hero-bg:#0B111C; --hero-fg:#FFFFFF; --hero-muted:#C5D2E2;
+  --band-bg:#0F1828; --band-fg:#E6EEF6; --radius:18px; --radius-sm:12px;
+}
+.hero-backdrop img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 40%; animation:kenburns 30s ease-in-out infinite alternate; }
+.hero-backdrop::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(11,17,28,0.25) 0%,rgba(11,17,28,0.15) 40%,rgba(11,17,28,0.92) 100%),linear-gradient(90deg,rgba(11,17,28,0.75),transparent 60%); }
+@keyframes kenburns { from { transform:scale(1); } to { transform:scale(1.08) translate(-1%,1%); } }
+.hero-name { font-size:clamp(80px,15vw,220px); text-shadow:0 10px 60px rgba(0,0,0,0.5); }
+.pbar { background:rgba(11,17,28,0.5); }
+.statement { background:linear-gradient(180deg,#0B111C,#10243A 60%,#163A3A); }
+.statement::before { content:''; position:absolute; left:-10%; right:-10%; top:-40%; height:80%; background:radial-gradient(ellipse at 50% 100%,rgba(91,227,168,0.28),transparent 60%); filter:blur(30px); animation:drift 14s ease-in-out infinite; }
+.statement .wrap { position:relative; }
+.feat-mark { font-size:22px; }
+.final { background:linear-gradient(160deg,#0E2A2E,#14533F 55%,#5BE3A8); color:#fff; --accent-ink:#fff; }
+.final .btn-main { color:#06140E; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-kyst layout-cover">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://vardirhq.github.io/kyst/" target="_blank" rel="noopener">Kyst ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><img src="../../assets/img/kyst.jpg" width="960" height="600" alt=""></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Live map · Weather">Live-kart · Vær</div>
+      <h1 class="hero-name">Kyst</h1>
+      <p class="hero-tagline" data-en="The Norwegian coast, right now.">Norskekysten, akkurat nå.</p>
+      <p class="hero-lead" data-en="Wind, rain, snow, daylight and northern lights from live forecasts, over the real terrain. Scroll through the next 48 hours.">Vind, regn, snø, dagslys og nordlys fra ferske prognoser, over ekte terreng. Bla gjennom de neste 48 timene.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://vardirhq.github.io/kyst/" target="_blank" rel="noopener"><span data-en="Open the map">Åpne kartet</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="What you see">Hva du ser</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0B111C;"><img src="../../assets/img/kyst.jpg" width="960" height="600" loading="lazy" alt="Kyst: Norge om natten med nordlys i nord, vind langs kysten og lys fra byer og tettsteder" style="display:block;width:100%;height:100%;object-fit:cover;object-position:30% 40%;"></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Wind time forward, and watch the weather roll in from the sea.">Skru tiden frem, og se været komme inn fra havet.</p>
+    <small data-en="48 hours, hour by hour">48 timer, time for time</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Everything the sky is doing, on one map.">Alt himmelen gjør, på ett kart.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">≋</div>
+        <h3 data-en="Wind">Vind</h3>
+        <p data-en="Wind drawn as streams along the coast, so you see where it comes from and how hard it blows.">Vinden tegnet som strømmer langs kysten, så du ser hvor den kommer fra og hvor hard den er.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">❄</div>
+        <h3 data-en="Rain and snow">Regn og snø</h3>
+        <p data-en="Precipitation from the forecasts, laid right over the landscape.">Nedbøren fra prognosene, lagt rett over landskapet.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">☾</div>
+        <h3 data-en="Daylight and aurora">Dagslys og nordlys</h3>
+        <p data-en="Follow the darkness across the country and the northern lights up north.">Følg mørket over landet og nordlyset i nord.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◷</div>
+        <h3 data-en="48 hours ahead">48 timer frem</h3>
+        <p data-en="Scroll through the next two days and watch everything change.">Bla gjennom de neste to døgnene og se hvordan alt endrer seg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt>Type</dt><dd data-en="Live map">Live-kart</dd></div>
+      <div class="spec"><dt>Data</dt><dd data-en="Live forecasts">Ferske prognoser</dd></div>
+      <div class="spec"><dt data-en="Time span">Tidsrom</dt><dd data-en="48 hours">48 timer</dd></div>
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd data-en="Browser">Nettleser</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Look outside.">Se ut.</h2>
+    <p data-en="Kyst is made by Vardir, an independent software studio in Halden, Norway.">Kyst er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://vardirhq.github.io/kyst/" target="_blank" rel="noopener"><span data-en="Open the map">Åpne kartet</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../sky-linux/"><span data-en="Linux · Cloud storage">Linux · Skylagring</span><strong>Sky Linux</strong></a>
+      <a class="more-card" href="../startpage/"><span data-en="Browser · New tab">Nettleser · Ny fane</span><strong>Startpage</strong></a>
+      <a class="more-card" href="../geyma/"><span data-en="Desktop · File manager">Desktop · Filbehandler</span><strong>Geyma</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Spor — Take it apart. Spor shows you the way back. · Vardir" data-desc-en="A journal for physical work: record repairs step by step so they&#x27;re easy to resume, reverse and repeat.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spor — Skru det fra hverandre. Spor viser veien tilbake. · Vardir</title>
+<meta name="description" content="Arbeidsjournal for fysisk arbeid: dokumenter reparasjoner steg for steg, så de er lette å gjenoppta, reversere og gjenta.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/spor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/spor/">
+<meta property="og:title" content="Spor — Skru det fra hverandre. Spor viser veien tilbake.">
+<meta property="og:description" content="Arbeidsjournal for fysisk arbeid: dokumenter reparasjoner steg for steg, så de er lette å gjenoppta, reversere og gjenta.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#FBF7F0; --fg:#2A241C; --muted:#7A6B57; --surface:#FFFFFF; --line:#EADFCD;
+  --accent:#C77B3B; --accent-ink:#FFFFFF; --hero-bg:#EFE6D8; --hero-fg:#2A241C; --hero-muted:#5E5242;
+  --band-bg:#2A241C; --band-fg:#F3E4CF;
+  --font-display:'Inter',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:18px; --radius-sm:12px;
+}
+.hero { background:linear-gradient(135deg,#EFE6D8,#E0D2BC); }
+.trail { position:absolute; inset:0; width:100%; height:100%; }
+.trail path { fill:none; stroke:#C77B3B; stroke-width:2; stroke-dasharray:2 10; stroke-linecap:round; opacity:0.55; }
+.feat-grid { counter-reset:step; }
+.feat { position:relative; }
+.feat-mark { counter-increment:step; }
+.feat-mark::before { content:counter(step); width:34px; height:34px; border-radius:50%; background:#C77B3B; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Inter',sans-serif; font-size:14px; }
+.feat:nth-child(3) .feat-mark::before { content:'↺'; }
+.statement p { font-weight:700; color:#F3E4CF; }
+.statement small { color:#C77B3B; opacity:1; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-spor layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://github.com/vardirhq/spor" target="_blank" rel="noopener">Spor ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><svg class="trail" viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M-20 520 C 200 420, 320 560, 520 470 S 820 320, 980 380 S 1180 200, 1240 120"/><path d="M-20 140 C 160 100, 260 200, 420 160 S 700 60, 900 90"/></svg></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Android · Offline</div>
+      <h1 class="hero-name">Spor</h1>
+      <p class="hero-tagline" data-en="Take it apart. Spor shows you the way back.">Skru det fra hverandre. Spor viser veien tilbake.</p>
+      <p class="hero-lead" data-en="A journal for physical work: record repairs step by step so they&#x27;re easy to resume, reverse and repeat.">Arbeidsjournal for fysisk arbeid: dokumenter reparasjoner steg for steg, så de er lette å gjenoppta, reversere og gjenta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://github.com/vardirhq/spor" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="How it works">Slik virker det</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#EFE6D8,#E0D2BC);display:flex;align-items:flex-end;justify-content:center;font-family:'Inter',sans-serif;"><div style="width:130px;height:90%;background:#FBF7F0;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -8px rgba(120,80,30,0.35);overflow:hidden;display:flex;flex-direction:column;"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;"><span style="font-size:6.5px;font-weight:600;color:#2A241C;">9:41</span><span style="font-size:6.5px;color:#2A241C;">▮▮▮ ⌁</span></div><div style="padding:2px 10px 6px;"><div style="font-size:6px;color:#9A8B76;letter-spacing:0.1em;">PROJECT</div><div style="font-size:10.5px;font-weight:700;color:#2A241C;letter-spacing:-0.02em;">Bike · rear brake</div></div><div style="flex:1;padding:0 10px;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span><span style="font-size:7.5px;color:#3B3328;">Original condition ▣</span></div><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span><span style="font-size:7.5px;color:#3B3328;">Removed caliper</span></div><div style="display:flex;gap:6px;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #C77B3B;background:#C77B3B;color:#fff;font-size:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span><span style="font-size:7.5px;color:#3B3328;">Pads out, 2 bolts</span></div><div style="margin-top:2px;background:#F3E4CF;border-radius:6px;padding:4px 6px;animation:badgePulse 3s ease-in-out infinite;"><div style="font-size:5.8px;color:#9A6A3A;letter-spacing:0.08em;">PAUSED · NEXT</div><div style="font-size:7.5px;color:#2A241C;">Fit new pads</div></div></div><div style="padding:6px 10px;border-top:1px solid #EFE6D8;font-size:6.5px;color:#9A6A3A;text-align:center;">↺ Review in reverse</div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="Two bolts. Spring clip on the left. The small washer first. You don&#x27;t have to remember any more.">To bolter. Fjærklips til venstre. Den lille skiva først. Du trenger ikke huske det lenger.</p>
+    <small data-en="Bike · rear brake">Sykkel · bakbrems</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Four moves for everything you fix.">Fire grep for alt du skrur på.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"></div>
+        <h3 data-en="Record">Dokumenter</h3>
+        <p data-en="Take a photo and jot a few words for each step as you work.">Ta bilde og skriv et par ord for hvert steg mens du jobber.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"></div>
+        <h3 data-en="Resume">Gjenoppta</h3>
+        <p data-en="Put it down halfway. Spor shows where you were and what&#x27;s next.">Legg det fra deg midt i. Spor viser hvor du var og hva som er neste.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"></div>
+        <h3 data-en="Reverse">Reverser</h3>
+        <p data-en="Walk the steps backwards when it all goes back together.">Gå gjennom stegene baklengs når alt skal settes sammen igjen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true"></div>
+        <h3 data-en="Repeat">Gjenta</h3>
+        <p data-en="Next time you know exactly how it&#x27;s done.">Neste gang vet du nøyaktig hvordan det gjøres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Android</dd></div>
+      <div class="spec"><dt data-en="Network">Nett</dt><dd data-en="Works offline">Fungerer offline</dd></div>
+      <div class="spec"><dt>For</dt><dd data-en="Repairs and builds">Reparasjoner og bygg</dd></div>
+      <div class="spec"><dt data-en="Source">Kildekode</dt><dd>GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Get to work.">Sett i gang.</h2>
+    <p data-en="Spor is made by Vardir, an independent software studio in Halden, Norway.">Spor er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/vardirhq/spor" target="_blank" rel="noopener"><span data-en="View on GitHub">Se på GitHub</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../fallback-manual/"><span>Android · Offline</span><strong>Fallback Manual</strong></a>
+      <a class="more-card" href="../geyma-mobile/"><span data-en="Android · File manager">Android · Filbehandler</span><strong>Geyma Mobile</strong></a>
+      <a class="more-card" href="../backlayer/"><span data-en="Linux · Wallpapers">Linux · Bakgrunner</span><strong>Backlayer</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

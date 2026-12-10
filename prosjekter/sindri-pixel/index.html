@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Sindri Pixel — Pixel art, one square at a time. · Vardir" data-desc-en="A pixel art studio with layers, an animation timeline, built-in lessons and AI-composed frames — built on Tauri.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sindri Pixel — Pikselkunst, én rute om gangen. · Vardir</title>
+<meta name="description" content="Pikselkunst-studio med lag, animasjonstidslinje, innebygde leksjoner og AI-komponerte rammer — bygget på Tauri.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/sindri-pixel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/sindri-pixel/">
+<meta property="og:title" content="Sindri Pixel — Pikselkunst, én rute om gangen.">
+<meta property="og:description" content="Pikselkunst-studio med lag, animasjonstidslinje, innebygde leksjoner og AI-komponerte rammer — bygget på Tauri.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0d1117; --fg:#e6e1d4; --muted:#a8a298; --surface:#10151c; --line:#262d38;
+  --accent:#f0c050; --accent-ink:#1a1a1a; --accent-2:#6dbcdb; --hero-bg:#141a22; --hero-fg:#e6e1d4; --hero-muted:#a8a298;
+  --band-bg:#d4541e; --band-fg:#1a1a1a;
+  --font-display:'Silkscreen',monospace; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:700; --display-tracking:-0.01em; --radius:4px; --radius-sm:4px; --shot-radius:6px;
+  --shot-shadow:8px 8px 0 #000;
+}
+.hero-backdrop { background-image:linear-gradient(rgba(110,105,96,0.18) 1px,transparent 1px),linear-gradient(90deg,rgba(110,105,96,0.18) 1px,transparent 1px); background-size:24px 24px; }
+.hero-name { font-size:clamp(44px,7.5vw,104px); line-height:1; text-shadow:5px 5px 0 #d4541e; }
+.btn { border:2px solid #000; box-shadow:4px 4px 0 #000; }
+.btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 #000; }
+.btn-alt { background:#1c232d; }
+.feat { border:2px solid #262d38; box-shadow:5px 5px 0 #000; }
+.feat-mark { font-family:'Silkscreen',monospace; font-size:16px; color:#6dbcdb; }
+.feat:nth-child(2) .feat-mark { color:#9bb070; }
+.feat:nth-child(3) .feat-mark { color:#d4541e; }
+.statement p { font-family:'Silkscreen',monospace; font-weight:400; font-size:clamp(26px,4.2vw,56px); line-height:1.2; letter-spacing:0; }
+.final { background:#6dbcdb; color:#1a1a1a; --accent-ink:#1a1a1a; }
+.final h2 { font-size:clamp(36px,7vw,96px); line-height:1.05; }
+.final .btn-main { color:#f0c050; background:#1a1a1a; }
+.palette { position:absolute; right:3%; bottom:6%; display:grid; grid-template-columns:repeat(4,22px); gap:6px; opacity:0.7; }
+.palette span { width:22px; height:22px; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-sindri-pixel layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://sindri.vardir.no" target="_blank" rel="noopener">Sindri Pixel ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><div class="palette"><span style="background:#6dbcdb"></span><span style="background:#3a6e8a"></span><span style="background:#9bb070"></span><span style="background:#5a7038"></span><span style="background:#d4541e"></span><span style="background:#e05555"></span><span style="background:#a8a298"></span><span style="background:#e6e1d4;animation:swatchCycle 5s steps(1) infinite"></span></div></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Desktop · Pixel art</div>
+      <h1 class="hero-name">Sindri Pixel</h1>
+      <p class="hero-tagline" data-en="Pixel art, one square at a time.">Pikselkunst, én rute om gangen.</p>
+      <p class="hero-lead" data-en="A pixel art studio with layers, an animation timeline, built-in lessons and AI-composed frames — built on Tauri.">Pikselkunst-studio med lag, animasjonstidslinje, innebygde leksjoner og AI-komponerte rammer — bygget på Tauri.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://sindri.vardir.no" target="_blank" rel="noopener"><span data-en="Visit sindri.vardir.no">Besøk sindri.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="../sindri/"><span data-en="The Sindri engine">Sindri-motoren</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0d1117;display:flex;flex-direction:column;font-family:'Inter',sans-serif;"><div style="height:14px;background:#10151c;border-bottom:1px solid #262d38;display:flex;align-items:center;gap:7px;padding:0 7px;flex-shrink:0;"><span style="font-size:6.5px;color:#a8a298;">Fil</span><span style="font-size:6.5px;color:#a8a298;">Rediger</span><span style="font-size:6.5px;color:#a8a298;">Vis</span><span style="margin-left:auto;font-size:6.5px;color:#6e6960;">drone.sindri</span><span style="font-size:6.5px;color:#f0c050;">✦ Compose</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:13%;background:#10151c;border-right:1px solid #262d38;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px 5px;align-content:start;"><span style="aspect-ratio:1;background:#6dbcdb;border-radius:2px;box-shadow:0 0 0 1px #e6e1d4;animation:swatchCycle 5s steps(1) infinite;"></span><span style="aspect-ratio:1;background:#3a6e8a;border-radius:2px;"></span><span style="aspect-ratio:1;background:#9bb070;border-radius:2px;"></span><span style="aspect-ratio:1;background:#d4541e;border-radius:2px;"></span><span style="aspect-ratio:1;background:#a8a298;border-radius:2px;"></span><span style="aspect-ratio:1;background:#4a4642;border-radius:2px;"></span></div><div style="flex:1;display:flex;align-items:center;justify-content:center;background-color:#141a22;background-image:linear-gradient(rgba(110,105,96,0.22) 1px,transparent 1px),linear-gradient(90deg,rgba(110,105,96,0.22) 1px,transparent 1px);background-size:8px 8px;"><svg viewBox="0 0 14 13" width="62" height="58" shape-rendering="crispEdges" style="animation:droneBob 2.2s ease-in-out infinite;"><rect x="9" y="0" width="1" height="2" fill="#1a1a1a"/><rect x="2" y="2" width="8" height="1" fill="#1a1a1a"/><rect x="1" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="3" width="1" height="1" fill="#4a4642"/><rect x="3" y="3" width="6" height="1" fill="#6e6960"/><rect x="9" y="3" width="1" height="1" fill="#4a4642"/><rect x="10" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="4" width="1" height="1" fill="#4a4642"/><rect x="2" y="4" width="1" height="1" fill="#6e6960"/><rect x="3" y="4" width="1" height="1" fill="#a8a298"/><rect x="4" y="4" width="5" height="1" fill="#6e6960"/><rect x="9" y="4" width="1" height="1" fill="#a8a298"/><rect x="10" y="4" width="1" height="1" fill="#6e6960"/><rect x="11" y="4" width="1" height="1" fill="#4a4642"/><rect x="12" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="5" width="1" height="1" fill="#6e6960"/><rect x="2" y="5" width="1" height="1" fill="#a8a298"/><rect x="3" y="5" width="1" height="1" fill="#3a6e8a"/><rect x="4" y="5" width="4" height="1" fill="#6dbcdb"/><rect x="8" y="5" width="1" height="1" fill="#3a6e8a"/><rect x="9" y="5" width="1" height="1" fill="#a8a298"/><rect x="10" y="5" width="2" height="1" fill="#6e6960"/><rect x="12" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="6" width="1" height="1" fill="#6e6960"/><rect x="2" y="6" width="1" height="1" fill="#a8a298"/><rect x="3" y="6" width="6" height="1" fill="#6dbcdb"/><rect x="9" y="6" width="1" height="1" fill="#a8a298"/><rect x="10" y="6" width="2" height="1" fill="#6e6960"/><rect x="12" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="7" width="1" height="1" fill="#4a4642"/><rect x="2" y="7" width="1" height="1" fill="#6e6960"/><rect x="3" y="7" width="1" height="1" fill="#3a6e8a"/><rect x="4" y="7" width="4" height="1" fill="#6dbcdb"/><rect x="8" y="7" width="1" height="1" fill="#3a6e8a"/><rect x="9" y="7" width="1" height="1" fill="#a8a298"/><rect x="10" y="7" width="1" height="1" fill="#6e6960"/><rect x="11" y="7" width="1" height="1" fill="#4a4642"/><rect x="12" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="8" width="1" height="1" fill="#4a4642"/><rect x="2" y="8" width="2" height="1" fill="#6e6960"/><rect x="4" y="8" width="1" height="1" fill="#a8a298"/><rect x="5" y="8" width="2" height="1" fill="#6e6960"/><rect x="7" y="8" width="1" height="1" fill="#a8a298"/><rect x="8" y="8" width="3" height="1" fill="#6e6960"/><rect x="11" y="8" width="1" height="1" fill="#4a4642"/><rect x="12" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="9" width="1" height="1" fill="#4a4642"/><rect x="3" y="9" width="6" height="1" fill="#6e6960"/><rect x="9" y="9" width="1" height="1" fill="#4a4642"/><rect x="10" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="10" width="2" height="1" fill="#1a1a1a"/><rect x="4" y="10" width="4" height="1" fill="#d4541e"/><rect x="8" y="10" width="2" height="1" fill="#1a1a1a"/><rect x="3" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="11" width="1" height="1" fill="#d4541e"/><rect x="5" y="11" width="2" height="1" fill="#a03a0e"/><rect x="7" y="11" width="1" height="1" fill="#d4541e"/><rect x="8" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="5" y="12" width="2" height="1" fill="#d4541e"/><rect x="7" y="12" width="1" height="1" fill="#1a1a1a"/></svg></div><div style="width:24%;background:#10151c;border-left:1px solid #262d38;padding:6px 6px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:6.5px;color:#a8a298;">Lag</div><div style="font-size:7px;color:#e6e1d4;background:#1c232d;border-radius:2px;padding:2px 4px;">drone</div><div style="font-size:6.5px;color:#a8a298;margin-top:2px;">Palett</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;"><span style="aspect-ratio:1;background:#6dbcdb;border-radius:1px;"></span><span style="aspect-ratio:1;background:#3a6e8a;border-radius:1px;"></span><span style="aspect-ratio:1;background:#9bb070;border-radius:1px;"></span><span style="aspect-ratio:1;background:#5a7038;border-radius:1px;"></span><span style="aspect-ratio:1;background:#d4541e;border-radius:1px;"></span><span style="aspect-ratio:1;background:#e05555;border-radius:1px;"></span><span style="aspect-ratio:1;background:#a8a298;border-radius:1px;"></span><span style="aspect-ratio:1;background:#e6e1d4;border-radius:1px;"></span></div><div style="margin-top:auto;font-size:6px;color:#f0c050;background:rgba(240,192,80,0.1);border-radius:3px;padding:2px 4px;">✦ Forslag: 4 rammer</div></div></div><div style="height:15px;background:#10151c;border-top:1px solid #262d38;display:flex;align-items:center;gap:3px;padding:0 6px;flex-shrink:0;"><span style="width:13px;height:9px;background:#3a6e8a;border-radius:1px;box-shadow:0 0 0 1px #6dbcdb;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="width:13px;height:9px;background:#1c232d;border-radius:1px;"></span><span style="margin-left:auto;font-size:6px;color:#6e6960;">120 ms · 32×32</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="32 × 32 pixels. 4 frames. 120 ms. One small drone, alive.">32 × 32 piksler. 4 rammer. 120 ms. Én liten drone som lever.</p>
+    <small>drone.sindri</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Everything you need to draw — and to learn to draw.">Alt du trenger for å tegne — og lære å tegne.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▦</div>
+        <h3 data-en="Layers">Lag</h3>
+        <p data-en="Build up sprites in layers, with your own palettes.">Bygg opp figurer i lag, med egne paletter.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▭▭</div>
+        <h3 data-en="Animation timeline">Animasjonstidslinje</h3>
+        <p data-en="Frame by frame, with per-frame timing and preview.">Ramme for ramme, med timing per ramme og forhåndsvisning.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✎</div>
+        <h3 data-en="Built-in lessons">Innebygde leksjoner</h3>
+        <p data-en="Learn pixel art inside the tool you draw in.">Lær pikselkunst inne i verktøyet du tegner i.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">✦</div>
+        <h3 data-en="AI-composed frames">AI-komponerte rammer</h3>
+        <p data-en="Get suggestions for the next frames of your animation.">Få forslag til neste rammer i animasjonen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd>Desktop</dd></div>
+      <div class="spec"><dt data-en="Built with">Bygget med</dt><dd>Tauri</dd></div>
+      <div class="spec"><dt data-en="Family">Familie</dt><dd>Sindri</dd></div>
+      <div class="spec"><dt data-en="Address">Adresse</dt><dd>sindri.vardir.no</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Place the first pixel.">Plasser første piksel.</h2>
+    <p data-en="Sindri Pixel is made by Vardir, an independent software studio in Halden, Norway.">Sindri Pixel er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://sindri.vardir.no" target="_blank" rel="noopener"><span data-en="Visit sindri.vardir.no">Besøk sindri.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../tunga/"><span data-en="Developer tool · i18n">Utviklerverktøy · i18n</span><strong>Tunga</strong></a>
+      <a class="more-card" href="../friskr/"><span>Android · Web</span><strong>friskr</strong></a>
+      <a class="more-card" href="../borough/"><span data-en="Game · City builder">Spill · Byggespill</span><strong>Borough</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Startpage — A new tab with opinions. · Vardir" data-desc-en="A pixel-art sky, tasks, weather and the moon&#x27;s phase — and a voice with something to say about all of it.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startpage — En ny fane med meninger. · Vardir</title>
+<meta name="description" content="Pikselhimmel, oppgaver, vær og månefase — og en stemme som har noe å si om alt sammen.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/startpage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/startpage/">
+<meta property="og:title" content="Startpage — En ny fane med meninger.">
+<meta property="og:description" content="Pikselhimmel, oppgaver, vær og månefase — og en stemme som har noe å si om alt sammen.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#1B1A4A; --fg:#F6EFE6; --muted:#C9B8E8; --surface:#231B3A; --line:#3A2E6E;
+  --accent:#E39A6E; --accent-ink:#1B1A4A; --hero-bg:#1B1A4A; --hero-fg:#F6EFE6; --hero-muted:#C9B8E8;
+  --band-bg:#E39A6E; --band-fg:#1B1A4A;
+  --font-display:'Silkscreen',monospace; --font-body:'Space Mono',monospace; --font-mono:'Space Mono',monospace;
+  --display-weight:700; --display-tracking:0; --radius:0; --radius-sm:0; --shot-radius:0;
+  --shot-shadow:10px 10px 0 #0E0B22;
+}
+body { image-rendering:pixelated; }
+.hero { background:linear-gradient(180deg,#1B1A4A 0%,#3A2E6E 45%,#9A5A7E 78%,#E39A6E 100%); }
+.hero-name { font-size:clamp(38px,5.4vw,76px); line-height:1; text-shadow:5px 5px 0 #0E0B22; }
+.feat h3, .spec dd { font-family:'Space Mono',monospace; font-weight:700; }
+.hero-tagline { font-family:'Space Mono',monospace; }
+.shot { border:4px solid #0E0B22; }
+.px-moon { position:absolute; left:46%; top:7%; width:64px; height:64px; background:#F4EBD0; box-shadow:inset -20px 0 0 #D8CBA4; }
+@media (max-width:900px) { .px-moon { display:none; } }
+.px-stars { position:absolute; left:6%; top:12%; width:4px; height:4px; background:#fff; box-shadow:80px 30px #fff,200px -10px #fff,330px 60px #fff,460px 10px #fff,610px 80px #fff,140px 140px #fff,520px 170px #fff,760px 40px #fff,900px 120px #fff,1040px 30px #fff; animation:blink 2.6s steps(1) infinite; }
+.px-hills { position:absolute; left:0; right:0; bottom:0; height:90px; background:#231B3A; clip-path:polygon(0 60%,8% 30%,16% 55%,26% 20%,36% 50%,46% 35%,58% 60%,70% 25%,82% 50%,92% 30%,100% 55%,100% 100%,0 100%); }
+.btn { box-shadow:5px 5px 0 #0E0B22; border:2px solid #0E0B22; }
+.btn:hover { transform:translate(2px,2px); box-shadow:3px 3px 0 #0E0B22; }
+.btn-alt { background:#F6EFE6; color:#1B1A4A; }
+.feat { border:2px solid #3A2E6E; box-shadow:6px 6px 0 #0E0B22; }
+.feat-mark { font-size:20px; color:#E39A6E; }
+.statement p { font-family:'Space Mono',monospace; font-weight:700; letter-spacing:-0.02em; }
+.final { background:linear-gradient(180deg,#9A5A7E,#E39A6E); color:#1B1A4A; --accent-ink:#1B1A4A; }
+.final h2 { font-size:clamp(48px,9vw,120px); }
+.final .btn-main { color:#F6EFE6; background:#1B1A4A; }
+.more-card { border:2px solid #3A2E6E; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-startpage layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://start.vardir.no/" target="_blank" rel="noopener">Startpage ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><span class="px-stars"></span><span class="px-moon"></span><span class="px-hills"></span></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Browser · New tab">Nettleser · Ny fane</div>
+      <h1 class="hero-name">Startpage</h1>
+      <p class="hero-tagline" data-en="A new tab with opinions.">En ny fane med meninger.</p>
+      <p class="hero-lead" data-en="A pixel-art sky, tasks, weather and the moon&#x27;s phase — and a voice with something to say about all of it.">Pikselhimmel, oppgaver, vær og månefase — og en stemme som har noe å si om alt sammen.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://start.vardir.no/" target="_blank" rel="noopener"><span data-en="Open Startpage">Åpne Startpage</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="What&#x27;s in it">Hva er i den</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:linear-gradient(180deg,#1B1A4A 0%,#3A2E6E 45%,#9A5A7E 78%,#E39A6E 100%);position:relative;font-family:'Space Mono',monospace;image-rendering:pixelated;"><span style="position:absolute;right:14%;top:14%;width:22px;height:22px;background:#F4EBD0;box-shadow:inset -7px 0 0 #D8CBA4;border-radius:2px;"></span><span style="position:absolute;left:12%;top:12%;width:2px;height:2px;background:#fff;animation:blink 2.2s steps(1) infinite;"></span><span style="position:absolute;left:30%;top:22%;width:2px;height:2px;background:#fff;"></span><span style="position:absolute;left:62%;top:9%;width:2px;height:2px;background:#fff;animation:blink 3s steps(1) 0.6s infinite;"></span><span style="position:absolute;left:0;right:0;bottom:0;height:16%;background:#231B3A;clip-path:polygon(0 60%,8% 30%,16% 55%,26% 20%,36% 50%,46% 35%,58% 60%,70% 25%,82% 50%,92% 30%,100% 55%,100% 100%,0 100%);"></span><div style="position:absolute;left:9%;top:34%;right:9%;"><div style="font-size:6.5px;color:#C9B8E8;letter-spacing:0.12em;">MONDAY · 19:42</div><div style="font-size:12px;font-weight:700;color:#F6EFE6;margin-top:3px;">Still at it. Bless, Alex.</div><div style="margin-top:7px;width:56%;background:rgba(21,18,40,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:4px 6px;"><div style="font-size:6.5px;color:#C9B8E8;">3 open tasks</div><div style="font-size:6.5px;color:#F6EFE6;margin-top:2px;">▢ Fix the flaky test</div><div style="font-size:6.5px;color:#8E86A8;text-decoration:line-through;">▣ Water the plants</div></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="“Still at it. Bless, Alex.”">«Still at it. Bless, Alex.»</p>
+    <small data-en="Monday · 19:42">Mandag · 19:42</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Every new tab is a small moment.">Hver ny fane er et lite øyeblikk.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">☾</div>
+        <h3 data-en="A pixel sky">Pikselhimmel</h3>
+        <p data-en="A hand-drawn pixel sky with moon, stars and mountains, instead of a blank page.">En håndtegnet pikselhimmel med måne, stjerner og fjell, i stedet for en tom side.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▢</div>
+        <h3 data-en="Tasks">Oppgaver</h3>
+        <p data-en="Your to-dos, right where you open a new tab.">Det du skal gjøre, rett der du åpner en ny fane.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">☁</div>
+        <h3 data-en="Weather and moon">Vær og månefase</h3>
+        <p data-en="The weather outside and how far along the moon is.">Været ute og hvor langt månen har kommet.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">❝</div>
+        <h3 data-en="A voice">En stemme</h3>
+        <p data-en="It has opinions about your day — and shares them.">Den har meninger om dagen din — og sier dem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt>Type</dt><dd data-en="New tab page">Ny fane-side</dd></div>
+      <div class="spec"><dt data-en="Style">Stil</dt><dd data-en="Pixel art">Pikselkunst</dd></div>
+      <div class="spec"><dt data-en="Platform">Plattform</dt><dd data-en="Browser">Nettleser</dd></div>
+      <div class="spec"><dt data-en="Address">Adresse</dt><dd>start.vardir.no</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="New tab?">Ny fane?</h2>
+    <p data-en="Startpage is made by Vardir, an independent software studio in Halden, Norway.">Startpage er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://start.vardir.no/" target="_blank" rel="noopener"><span data-en="Open Startpage">Åpne Startpage</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../geyma/"><span data-en="Desktop · File manager">Desktop · Filbehandler</span><strong>Geyma</strong></a>
+      <a class="more-card" href="../fattern/"><span data-en="Local-first · Invoicing">Lokal-først · Faktura</span><strong>Fattern</strong></a>
+      <a class="more-card" href="../varde/"><span data-en="Android · Developer tool">Android · Utviklerverktøy</span><strong>Varde</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

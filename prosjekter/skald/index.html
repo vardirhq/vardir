@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Skald — Your notes. As plain files. · Vardir" data-desc-en="A Markdown workbench with wikilinks, tasks, a knowledge graph and full-text search — your notes as plain .md files.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skald — Notatene dine. Som vanlige filer. · Vardir</title>
+<meta name="description" content="Markdown-arbeidsbenk med wikilenker, oppgaver, kunnskapsgraf og full-tekst søk — notatene dine som vanlige .md-filer.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/skald/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/skald/">
+<meta property="og:title" content="Skald — Notatene dine. Som vanlige filer.">
+<meta property="og:description" content="Markdown-arbeidsbenk med wikilenker, oppgaver, kunnskapsgraf og full-tekst søk — notatene dine som vanlige .md-filer.">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0a0c10; --fg:#eaeef4; --muted:#8a95a4; --surface:#0f1218; --line:#1d2531;
+  --accent:#6ae0c6; --accent-ink:#06140F; --accent-2:#f0a878; --hero-bg:#0a0c10; --hero-fg:#eaeef4; --hero-muted:#a7b1bf;
+  --band-bg:#0d1015; --band-fg:#c3ccd8;
+  --font-display:'Hanken Grotesk',sans-serif; --font-body:'Hanken Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --display-weight:800; --radius:12px; --radius-sm:8px; --shot-radius:10px;
+  --shot-shadow:0 0 0 1px #1d2531, 0 50px 90px -40px rgba(106,224,198,0.35);
+}
+.graph { position:absolute; right:-60px; top:40px; width:640px; height:520px; opacity:0.5; }
+.graph line { stroke:#1d2531; stroke-width:1.5; }
+.graph circle { fill:#0f1218; stroke:#2b3340; stroke-width:1.5; }
+.graph circle.on { fill:#6ae0c6; stroke:none; animation:nodePulse 3s ease-in-out infinite; }
+.graph circle.o { fill:#f0a878; stroke:none; }
+.hero-tagline { color:#6ae0c6; }
+.feat-mark { font-weight:700; color:#6ae0c6; background:rgba(106,224,198,0.13); border-radius:4px; padding:2px 8px; align-self:flex-start; display:inline-flex; }
+.feat:nth-child(2) .feat-mark { color:#f0a878; background:rgba(240,168,120,0.13); }
+.feat:nth-child(3) .feat-mark { color:#6cb2ff; background:rgba(108,178,255,0.13); }
+.statement p span { color:#6ae0c6; }
+.final { background:#6ae0c6; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-skald layout-split">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://skald.vardir.no" target="_blank" rel="noopener">Skald ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><svg class="graph" viewBox="0 0 640 520"><line x1="120" y1="120" x2="300" y2="240"/><line x1="480" y1="90" x2="300" y2="240"/><line x1="300" y1="240" x2="520" y2="330"/><line x1="300" y1="240" x2="200" y2="420"/><line x1="520" y1="330" x2="600" y2="460"/><line x1="120" y1="120" x2="60" y2="260"/><circle cx="120" cy="120" r="9"/><circle class="o" cx="480" cy="90" r="9"/><circle cx="520" cy="330" r="9"/><circle cx="200" cy="420" r="9"/><circle cx="600" cy="460" r="7"/><circle cx="60" cy="260" r="7"/><circle class="on" cx="300" cy="240" r="14"/></svg></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Local-first · Notes">Lokal-først · Notater</div>
+      <h1 class="hero-name">Skald</h1>
+      <p class="hero-tagline" data-en="Your notes. As plain files.">Notatene dine. Som vanlige filer.</p>
+      <p class="hero-lead" data-en="A Markdown workbench with wikilinks, tasks, a knowledge graph and full-text search — your notes as plain .md files.">Markdown-arbeidsbenk med wikilenker, oppgaver, kunnskapsgraf og full-tekst søk — notatene dine som vanlige .md-filer.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://skald.vardir.no" target="_blank" rel="noopener"><span data-en="Visit skald.vardir.no">Besøk skald.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="#funksjoner"><span data-en="Features">Funksjoner</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0a0c10;display:flex;flex-direction:column;font-family:'Hanken Grotesk',sans-serif;"><div style="height:15px;background:#0d1015;border-bottom:1px solid #1d2531;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;"></span><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;margin-left:4px;"></span><span style="width:6px;height:6px;border-radius:50%;background:#2b3340;margin-left:4px;"></span><span style="margin:0 auto;font-size:7px;color:#5e6a7a;font-family:'JetBrains Mono',monospace;">Skald</span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:30%;background:#0d1015;border-right:1px solid #1d2531;padding:8px 7px;display:flex;flex-direction:column;gap:5px;"><div style="font-size:7px;letter-spacing:0.12em;color:#5e6a7a;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Vault</div><div style="display:flex;align-items:center;gap:5px;background:rgba(106,224,198,0.13);border-radius:3px;padding:3px 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#84d99a;"></span><span style="font-size:8px;color:#6ae0c6;">Daily</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#f0a878;"></span><span style="font-size:8px;color:#8a95a4;">Skald</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#6cb2ff;"></span><span style="font-size:8px;color:#8a95a4;">Ada L.</span></div><div style="display:flex;align-items:center;gap:5px;padding:0 5px;"><span style="width:5px;height:5px;border-radius:1px;background:#6ae0c6;"></span><span style="font-size:8px;color:#8a95a4;">Ideas</span></div></div><div style="flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:6px;"><div style="font-weight:700;font-size:12px;color:#eaeef4;">2026-06-30</div><div style="height:4px;width:82%;background:#1c2330;border-radius:2px;"></div><div style="height:4px;width:64%;background:#1c2330;border-radius:2px;"></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="width:10px;height:10px;border:1.5px solid #6ae0c6;border-radius:2px;animation:checkPop 4s ease-in-out infinite;"></span><span style="font-size:8.5px;color:#c3ccd8;">Ship v0.2</span></div><div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#6ae0c6;border-radius:2px;"></span><span style="font-size:8.5px;color:#5e6a7a;text-decoration:line-through;">Write README</span></div><div style="margin-top:1px;"><span style="font-size:8px;color:#6ae0c6;background:rgba(106,224,198,0.13);border-radius:3px;padding:1px 5px;">[[Ada L.]]</span></div></div></div><div style="height:13px;background:#0d1015;border-top:1px solid #1d2531;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;flex-shrink:0;"><span style="font-size:6.5px;color:#5e6a7a;font-family:'JetBrains Mono',monospace;">12 notes · 3 tasks</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="No database. No lock-in. Just a folder of text files that are yours.">Ingen database. Ingen innlåsing. Bare en mappe med tekstfiler som er dine.</p>
+    <small data-en="12 notes · 3 tasks">12 notater · 3 oppgaver</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Think in links, not folders.">Tenk i lenker, ikke i mapper.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">[[</div>
+        <h3 data-en="Wikilinks">Wikilenker</h3>
+        <p data-en="Type [[ and link to any other note.">Skriv [[ og lenk til et hvilket som helst annet notat.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">☐</div>
+        <h3 data-en="Tasks">Oppgaver</h3>
+        <p data-en="Checklists right in your notes, gathered across the whole vault.">Sjekklister rett i notatene, samlet på tvers av hele hvelvet.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⁂</div>
+        <h3 data-en="Knowledge graph">Kunnskapsgraf</h3>
+        <p data-en="See how your thoughts connect.">Se hvordan tankene dine henger sammen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">⌕</div>
+        <h3 data-en="Full-text search">Full-tekst søk</h3>
+        <p data-en="Find everything you&#x27;ve written, instantly.">Finn alt du har skrevet, med en gang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt>Format</dt><dd>Markdown (.md)</dd></div>
+      <div class="spec"><dt data-en="Storage">Lagring</dt><dd data-en="Local files">Lokale filer</dd></div>
+      <div class="spec"><dt data-en="Links">Lenker</dt><dd data-en="[[Wikilinks]]">[[Wikilenker]]</dd></div>
+      <div class="spec"><dt data-en="Address">Adresse</dt><dd>skald.vardir.no</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Write it down.">Skriv det ned.</h2>
+    <p data-en="Skald is made by Vardir, an independent software studio in Halden, Norway.">Skald er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://skald.vardir.no" target="_blank" rel="noopener"><span data-en="Visit skald.vardir.no">Besøk skald.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../vitni/"><span data-en="Desktop · Investigation">Desktop · Etterforskning</span><strong>Vitni</strong></a>
+      <a class="more-card" href="../nuvibe/"><span data-en="Desktop · Music">Desktop · Musikk</span><strong>Nuvibe</strong></a>
+      <a class="more-card" href="../sindri-pixel/"><span>Desktop · Pixel art</span><strong>Sindri Pixel</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>

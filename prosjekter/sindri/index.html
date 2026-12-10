@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb" data-title-en="Sindri — A game engine, forged from the ground up. · Vardir" data-desc-en="A 2D and 3D game engine in Rust with a visual editor, its own scripting language (Decay) and responsive UI (Weave).">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sindri — En spillmotor, smidd fra bunnen av. · Vardir</title>
+<meta name="description" content="2D- og 3D-spillmotor i Rust med visuell editor, eget skriptspråk (Decay) og responsivt UI (Weave).">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/img/appicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/appicon.png">
+<link rel="canonical" href="https://vardir.no/prosjekter/sindri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardir">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://vardir.no/prosjekter/sindri/">
+<meta property="og:title" content="Sindri — En spillmotor, smidd fra bunnen av.">
+<meta property="og:description" content="2D- og 3D-spillmotor i Rust med visuell editor, eget skriptspråk (Decay) og responsivt UI (Weave).">
+<meta property="og:image" content="https://vardir.no/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<style>
+:root {
+  --bg:#0C0E13; --fg:#E8EAF0; --muted:#8A92A3; --surface:#13161D; --line:#232836;
+  --accent:#6E6CF0; --accent-ink:#FFFFFF; --accent-2:#6ae0c6; --hero-bg:#0C0E13; --hero-fg:#F2F3F7; --hero-muted:#9AA2B2;
+  --band-bg:#13161D; --band-fg:#E8EAF0;
+  --font-display:'Space Grotesk',sans-serif; --font-mono:'JetBrains Mono',monospace; --radius:14px; --radius-sm:10px; --shot-radius:12px;
+  --shot-shadow:0 0 0 1px #262B36, 0 50px 120px -40px rgba(88,86,224,0.7);
+}
+.hero-backdrop { background-image:linear-gradient(#171B24 1px,transparent 1px),linear-gradient(90deg,#171B24 1px,transparent 1px); background-size:48px 48px; mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%); }
+.hero-backdrop::after { content:''; position:absolute; left:50%; top:6%; width:900px; height:600px; transform:translateX(-50%); background:radial-gradient(closest-side,rgba(88,86,224,0.35),rgba(157,91,224,0.12) 55%,transparent); }
+.hero-name { background:linear-gradient(135deg,#FFFFFF 30%,#9D9BF0 60%,#9D5BE0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.eyebrow { color:#6ae0c6; }
+.feat-mark { font-size:20px; color:#6ae0c6; }
+.feat:hover { box-shadow:0 0 0 1px #6ae0c6, 0 0 0 5px rgba(106,224,198,0.15); }
+.statement p { background:linear-gradient(90deg,#E8EAF0,#9D9BF0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.final { background:linear-gradient(135deg,#5856E0,#9D5BE0); }
+.spec dd { font-family:'JetBrains Mono',monospace; font-weight:400; color:#E8B84A; }
+</style>
+<script>
+// Language: an explicit choice wins, then ?lang=, then the browser. Norwegian is the default.
+(function () {
+  var lang = 'no';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('vardirLang');
+    if (q === 'en' || q === 'no') lang = q;
+    else if (saved === 'en' || saved === 'no') lang = saved;
+    else if (!/^(nb|nn|no)\b/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) { /* keep Norwegian */ }
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+</head>
+<body class="p-sindri layout-stack">
+
+<header class="pbar">
+  <div class="pbar-in">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <a class="pbar-back" href="../../#arbeid" data-en="← All projects">← Alle prosjekter</a>
+    <span class="pbar-sp"></span>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="View this page in English" lang="en">EN</button>
+    <a class="pbar-cta" href="https://sindri.vardir.no" target="_blank" rel="noopener">Sindri ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Game engine · Rust">Spillmotor · Rust</div>
+      <h1 class="hero-name">Sindri</h1>
+      <p class="hero-tagline" data-en="A game engine, forged from the ground up.">En spillmotor, smidd fra bunnen av.</p>
+      <p class="hero-lead" data-en="A 2D and 3D game engine in Rust with a visual editor, its own scripting language (Decay) and responsive UI (Weave).">2D- og 3D-spillmotor i Rust med visuell editor, eget skriptspråk (Decay) og responsivt UI (Weave).</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://sindri.vardir.no" target="_blank" rel="noopener"><span data-en="Visit sindri.vardir.no">Besøk sindri.vardir.no</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-alt" href="../borough/"><span data-en="See Borough">Se Borough</span></a>
+      </div>
+    </div>
+    <div class="hero-shot" aria-hidden="true"><div class="shot"><div class="shot-zoom"><div style="aspect-ratio:16/10;overflow:hidden;background:#0C0E13;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;"><div style="height:14px;background:#13161D;border-bottom:1px solid #20242E;display:flex;align-items:center;padding:0 7px;gap:8px;flex-shrink:0;"><span style="font-size:6.5px;color:#7E8696;">File</span><span style="font-size:6.5px;color:#7E8696;">Edit</span><span style="font-size:6.5px;color:#7E8696;">Entity</span><span style="margin-left:auto;font-size:6.5px;color:#5A6069;">arena.decay</span></div><div style="height:13px;background:#0F1219;border-bottom:1px solid #20242E;display:flex;align-items:center;gap:3px;padding:0 6px;flex-shrink:0;"><span style="width:9px;height:7px;background:#5856E0;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span><span style="width:9px;height:7px;background:#262B36;border-radius:1px;"></span></div><div style="flex:1;display:flex;min-height:0;"><div style="width:24%;background:#11141A;border-right:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">▾ Scene</div><div style="font-size:7px;color:#9D9BF0;background:rgba(88,86,224,0.16);border-radius:2px;padding:1px 5px;margin-left:6px;">Player</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Camera</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Ground</div><div style="font-size:7px;color:#7E8696;padding:0 5px;margin-left:6px;">Enemy</div></div><div style="flex:1;background:#171A21;background-image:linear-gradient(#20242E 1px,transparent 1px),linear-gradient(90deg,#20242E 1px,transparent 1px);background-size:11px 11px;display:flex;align-items:center;justify-content:center;position:relative;"><span style="position:absolute;left:52%;top:30%;width:46%;height:46%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(232,184,74,0.28),transparent 65%);pointer-events:none;"></span><span style="position:absolute;left:8%;right:8%;bottom:16%;height:7%;background:#2A2F3B;border-top:2px solid #3A4152;border-radius:1px;"></span><span style="position:absolute;left:62%;width:20%;bottom:40%;height:5%;background:#2A2F3B;border-top:2px solid #3A4152;border-radius:1px;"></span><span style="position:absolute;left:68%;bottom:45%;width:7%;aspect-ratio:1;background:#D77468;border-radius:2px;"></span><span style="position:absolute;left:20%;bottom:23%;width:7%;aspect-ratio:1;background:#D77468;border-radius:2px;"></span><span style="position:absolute;left:50%;top:22%;width:4px;height:4px;border-radius:50%;background:#E8B84A;box-shadow:0 0 8px 3px rgba(232,184,74,0.6);"></span><div style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg,#5856E0,#9D5BE0);box-shadow:0 0 0 1.5px #6ae0c6, 0 0 0 4px rgba(106,224,198,0.25);animation:ghostPulse 3s ease-in-out infinite;"></div></div><div style="width:24%;background:#11141A;border-left:1px solid #20242E;padding:6px 6px;display:flex;flex-direction:column;gap:4px;"><div style="font-size:6.5px;color:#7E8696;">Transform</div><div style="display:flex;gap:3px;"><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span><span style="flex:1;height:6px;background:#262B36;border-radius:2px;"></span></div><div style="font-size:6.5px;color:#7E8696;margin-top:2px;">Sprite</div><span style="width:12px;height:8px;background:#5856E0;border-radius:2px;"></span></div></div><div style="height:14px;background:#0F1219;border-top:1px solid #20242E;display:flex;align-items:center;padding:0 7px;flex-shrink:0;"><span style="font-size:6px;color:#65C27C;">▸ decay · 60 fps</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p data-en="The engine, the language, the editor and the UI. All written here.">Motoren, språket, editoren og UI-et. Alt skrevet her.</p>
+    <small data-en="Borough is built on Sindri">Borough er bygget på Sindri</small>
+  </div>
+</section>
+
+<section class="features" id="funksjoner">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Features">Funksjoner</div>
+      <h2 data-en="Everything you need to make a game, in one tool.">Alt du trenger for å lage et spill, i ett verktøy.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▾</div>
+        <h3 data-en="Visual editor">Visuell editor</h3>
+        <p data-en="A scene tree, an inspector and a live view into the game — move, tweak and test without leaving the editor.">Scenetre, inspektør og et levende vindu inn i spillet — flytt, juster og test uten å forlate editoren.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">λ</div>
+        <h3>Decay</h3>
+        <p data-en="The engine&#x27;s own scripting language, made for game logic.">Motorens eget skriptspråk, laget for spillogikk.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">▤</div>
+        <h3>Weave</h3>
+        <p data-en="A responsive UI system for menus and HUDs that adapt to the screen.">Responsivt UI-system for menyer og HUD som tilpasser seg skjermen.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-mark" aria-hidden="true">◇</div>
+        <h3 data-en="2D and 3D">2D og 3D</h3>
+        <p data-en="One engine for both, written in Rust for speed and safety.">Én motor for begge, skrevet i Rust for fart og trygghet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <div class="wrap">
+    <dl class="spec-list">
+      <div class="spec"><dt data-en="Language">Språk</dt><dd>Rust</dd></div>
+      <div class="spec"><dt data-en="Scripting">Skripting</dt><dd>Decay</dd></div>
+      <div class="spec"><dt>UI</dt><dd>Weave</dd></div>
+      <div class="spec"><dt data-en="Targets">Mål</dt><dd>2D · 3D</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Forge something.">Smi noe.</h2>
+    <p data-en="Sindri is made by Vardir, an independent software studio in Halden, Norway.">Sindri er laget av Vardir, et uavhengig utviklingsstudio i Halden.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://sindri.vardir.no" target="_blank" rel="noopener"><span data-en="Visit sindri.vardir.no">Besøk sindri.vardir.no</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-alt" href="../../#kontakt" data-en="Work with me">Jobb med meg</a>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 data-en="More from Vardir">Mer fra Vardir</h2>
+      <a href="../../#arbeid" data-en="All projects →">Alle prosjekter →</a>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../kyst/"><span data-en="Live map · Weather">Live-kart · Vær</span><strong>Kyst</strong></a>
+      <a class="more-card" href="../sky-linux/"><span data-en="Linux · Cloud storage">Linux · Skylagring</span><strong>Sky Linux</strong></a>
+      <a class="more-card" href="../startpage/"><span data-en="Browser · New tab">Nettleser · Ny fane</span><strong>Startpage</strong></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot-in wrap">
+    <a class="pbar-home" href="../../"><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><path d="M88 50 L69 82.9 L31 82.9 L12 50 L31 17.1 L69 17.1 Z M73 50 L61.5 69.9 L38.5 69.9 L27 50 L38.5 30.1 L61.5 30.1 Z" fill="currentColor" fill-rule="evenodd"/><path d="M69 17.1 L88 50 L50 50 Z" fill="#5856E0"/></svg><span>Vardir</span></a>
+    <span data-en="Halden, Norway · © 2026 Vardir">Halden, Norge · © 2026 Vardir</span>
+    <a href="mailto:chris@vardir.no">chris@vardir.no</a>
+  </div>
+</footer>
+
+<script src="../../assets/js/project.js"></script>
+</body>
+</html>
